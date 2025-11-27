@@ -1,0 +1,230 @@
+/* Hero Section Container */
+.heroSection {
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Slide Base */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+  transform-origin: center;
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  background-image: var(--bg-image);
+}
+
+.slideActive {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slideInactive {
+  opacity: 0;
+  transform: scale(1.1);
+}
+
+/* Gradient Overlay */
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3));
+}
+
+/* Navigation Arrows */
+.navArrow {
+  position: absolute;
+  z-index: 20;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.navArrow:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.heroSection:hover .navArrow {
+  opacity: 1;
+}
+
+.navArrow:focus {
+  opacity: 1;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.navArrowLeft {
+  left: 1rem;
+}
+
+.navArrowRight {
+  right: 1rem;
+}
+
+/* Content */
+.contentContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+  color: white;
+  transform: translateY(var(--translate-y, 0));
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.heading {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  transition-delay: 0.2s;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.subheading {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  margin-bottom: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  max-width: 48rem;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  transition-delay: 0.4s;
+}
+
+@media (min-width: 768px) {
+  .subheading {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.buttonsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  transition-delay: 0.6s;
+}
+
+@media (min-width: 640px) {
+  .buttonsContainer {
+    flex-direction: row;
+  }
+}
+
+.primaryButton {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.primaryButton:hover {
+  transform: translateY(-0.25rem) scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.secondaryButton {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+  border-width: 2px;
+  border-color: white;
+  background-color: transparent;
+  color: white;
+}
+
+.secondaryButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-0.25rem) scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Dots Navigation */
+.dotsContainer {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.dotButton {
+  position: relative;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition: all 0.5s ease;
+}
+
+.dotButtonInactive {
+  width: 2rem;
+}
+
+.dotButtonActive {
+  width: 3rem;
+}
+
+.dotButton:hover:not(.dotButtonActive) {
+  width: 2.5rem;
+}
+
+.dotBackground {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.dotProgress {
+  height: 100%;
+  background-color: white;
+  transition-property: width;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width;
+}
+
+.dotProgressActive {
+  width: 100%;
+  transition-duration: 5000ms;
+}
+
+.dotProgressInactive {
+  width: 0;
+  transition-duration: 300ms;
+}
