@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
-import computerClass from "@/assets/computer-class.jpg";
-import library from "@/assets/library.jpg";
-import clinic from "@/assets/clinic.jpg";
+import computerClass from "@/assets/computer.jpeg";
+import library from "@/assets/library.jpeg";
+import clinic from "@/assets/clinic.jpeg";
 
 const FacilitiesSection = () => {
   const facilities = [
