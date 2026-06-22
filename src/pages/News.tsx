@@ -11,7 +11,7 @@ const News = () => {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-grow">
-        <section className="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+        <section className="py-16 md:py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">News & Updates</h1>
             <p className="text-xl text-blue-100 max-w-3xl mx-auto">

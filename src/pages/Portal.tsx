@@ -9,7 +9,7 @@ const Portal = () => {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-grow">
-        <section className="py-16 bg-hero-gradient text-primary-foreground">
+        <section className="py-16 md:py-16 bg-hero-gradient text-primary-foreground">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Parent Portal</h1>
             <p className="text-xl max-w-3xl mx-auto">

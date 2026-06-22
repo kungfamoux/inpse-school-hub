@@ -48,7 +48,7 @@ const HeroSection = () => {
   const prevSlide = () => setCurrentImage((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section className="relative h-[680px] overflow-hidden bg-slate-950">
+    <section className="relative h-[500px] md:h-[600px] lg:h-[680px] overflow-hidden bg-slate-950">
       <div className="absolute inset-0">
         <AnimatePresence mode="wait">
           <motion.div

@@ -38,7 +38,7 @@ const EnrollmentSection = () => {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-br from-blue-600 to-indigo-700 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-gradient-to-br from-blue-600 to-indigo-700 relative overflow-hidden">
       {/* Decorative circles */}
       <div className="absolute -top-20 -left-20 w-72 h-72 bg-white/5 rounded-full" />
       <div className="absolute -bottom-16 -right-16 w-96 h-96 bg-white/5 rounded-full" />

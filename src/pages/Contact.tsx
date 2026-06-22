@@ -118,7 +118,7 @@ const Contact = () => {
       <Navigation />
       <main className="flex-grow">
         {/* Hero */}
-        <section className="relative py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white overflow-hidden">
+        <section className="relative py-16 md:py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white overflow-hidden">
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
@@ -249,7 +249,7 @@ const Contact = () => {
                       <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.1!2d7.502!3d6.441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjYnMjkuNiJOIDfCsDMwJzA3LjIiRQ!5e0!3m2!1sen!2sng!4v1620000000000"
                         width="100%"
-                        height="350"
+                        height="250"
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"

@@ -6,12 +6,11 @@ import Footer from "@/components/Footer";
 const About = () => {
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.16, 1, 0.3, 1] // Using cubic-bezier equivalent of easeOutExpo
+        duration: 0.6
       }
     }
   };
@@ -64,7 +63,7 @@ const About = () => {
       <Navigation />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative py-32 bg-gradient-to-r from-blue-600 to-indigo-700 text-white overflow-hidden">
+        <section className="relative py-20 md:py-32 bg-gradient-to-r from-blue-600 to-indigo-700 text-white overflow-hidden">
           <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10" />
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div

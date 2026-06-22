@@ -116,7 +116,7 @@ const Gallery = () => {
       <Navigation />
       <main className="flex-grow">
         {/* Hero — consistent blue gradient matching rest of site */}
-        <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white overflow-hidden">
+        <section className="py-16 md:py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white overflow-hidden">
           <div className="container mx-auto px-4 text-center">
             <motion.h1
               className="text-4xl md:text-5xl font-bold mb-4"
@@ -253,19 +253,19 @@ const Gallery = () => {
 
       {/* Lightbox */}
       <Dialog open={lightbox !== null} onOpenChange={(open) => { if (!open) closeLightbox(); }}>
-        <DialogContent className="max-w-4xl w-full p-0 bg-black border-none overflow-hidden" aria-describedby={undefined}>
+        <DialogContent className="max-w-4xl w-full p-0 bg-black border-none overflow-hidden max-h-[90vh]" aria-describedby={undefined}>
           <DialogTitle className="sr-only">{lightboxItem?.title ?? "Photo"}</DialogTitle>
           {lightboxItem && (
-            <div className="relative flex flex-col">
+            <div className="relative flex flex-col h-full">
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.title}
-                className="w-full max-h-[75vh] object-contain"
+                className="w-full max-h-[60vh] md:max-h-[75vh] object-contain"
               />
               {/* Close */}
               <button
                 onClick={closeLightbox}
-                className="absolute top-3 right-3 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                className="absolute top-3 right-3 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
                 aria-label="Close lightbox"
               >
                 <X className="w-5 h-5" />
@@ -274,25 +274,25 @@ const Gallery = () => {
               {lightboxIndex > 0 && (
                 <button
                   onClick={prevLightbox}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 p-2 md:p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
                   aria-label="Previous photo"
                 >
-                  <ChevronLeft className="w-6 h-6" />
+                  <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
               )}
               {lightboxIndex < filtered.length - 1 && (
                 <button
                   onClick={nextLightbox}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 p-2 md:p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
                   aria-label="Next photo"
                 >
-                  <ChevronRight className="w-6 h-6" />
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
               )}
               {/* Caption */}
-              <div className="p-5 bg-gray-900 text-white">
-                <h3 className="font-bold text-lg mb-1">{lightboxItem.title}</h3>
-                <p className="text-gray-300 text-sm">{lightboxItem.description}</p>
+              <div className="p-4 md:p-5 bg-gray-900 text-white flex-shrink-0">
+                <h3 className="font-bold text-base md:text-lg mb-1">{lightboxItem.title}</h3>
+                <p className="text-gray-300 text-xs md:text-sm line-clamp-2 md:line-clamp-none">{lightboxItem.description}</p>
               </div>
             </div>
           )}

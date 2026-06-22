@@ -42,7 +42,7 @@ const GetInvolvedSection = () => {
   };
 
   return (
-    <section className="py-20 bg-accent">
+    <section className="py-16 md:py-20 bg-accent">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-12"
