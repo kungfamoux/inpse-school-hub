@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { NavLink } from "./NavLink";
 import { Button } from "./ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.jpg";
 import { Menu, X } from "lucide-react";
 
 const Navigation = () => {

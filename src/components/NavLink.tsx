@@ -10,6 +10,11 @@ interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
   ({ className, activeClassName, pendingClassName, to, ...props }, ref) => {
+    const resolvedTo = typeof to === "string" ? to : to.pathname ?? "";
+    const isActive =
+      typeof window !== "undefined" &&
+      window.location.pathname === resolvedTo;
+
     return (
       <RouterNavLink
         ref={ref}
@@ -17,6 +22,7 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
         className={({ isActive, isPending }) =>
           cn(className, isActive && activeClassName, isPending && pendingClassName)
         }
+        aria-current={isActive ? "page" : undefined}
         {...props}
       />
     );

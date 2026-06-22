@@ -1,143 +1,118 @@
-import { motion } from 'framer-motion';
-import { BookOpen, Pencil, Globe, CheckCircle, ChevronRight } from 'lucide-react';
+import { motion } from "framer-motion";
+import { BookOpen, Calculator, Globe, Music, Palette, Monitor, Leaf, Languages } from "lucide-react";
+
+const subjects = [
+  {
+    icon: BookOpen,
+    title: "Literacy & English",
+    description: "Reading, writing, phonics, and communication skills that build a strong language foundation.",
+    color: "from-blue-500 to-indigo-600",
+    bg: "bg-blue-50",
+  },
+  {
+    icon: Calculator,
+    title: "Numeracy & Maths",
+    description: "Number work, problem solving, and logical reasoning from foundational to advanced levels.",
+    color: "from-emerald-500 to-teal-600",
+    bg: "bg-emerald-50",
+  },
+  {
+    icon: Globe,
+    title: "Social Studies",
+    description: "Understanding our community, environment, civic values, and Nigerian heritage.",
+    color: "from-amber-500 to-orange-500",
+    bg: "bg-amber-50",
+  },
+  {
+    icon: Leaf,
+    title: "Basic Science",
+    description: "Hands-on exploration of nature, the human body, and the world around us.",
+    color: "from-green-500 to-lime-600",
+    bg: "bg-green-50",
+  },
+  {
+    icon: Monitor,
+    title: "ICT & Computing",
+    description: "Digital literacy, typing, and introductory computing in our fully equipped computer lab.",
+    color: "from-purple-500 to-violet-600",
+    bg: "bg-purple-50",
+  },
+  {
+    icon: Languages,
+    title: "French Language",
+    description: "Early exposure to French to develop multilingual ability and global awareness.",
+    color: "from-rose-500 to-pink-600",
+    bg: "bg-rose-50",
+  },
+  {
+    icon: Music,
+    title: "Music & Performing Arts",
+    description: "Vocal training, rhythm, and performance that nurture creativity and self-expression.",
+    color: "from-yellow-500 to-amber-500",
+    bg: "bg-yellow-50",
+  },
+  {
+    icon: Palette,
+    title: "Arts & Crafts",
+    description: "Drawing, painting, and creative projects that develop fine motor skills and imagination.",
+    color: "from-fuchsia-500 to-purple-600",
+    bg: "bg-fuchsia-50",
+  },
+];
 
 const CurriculumSection = () => {
-  const features = [
-    {
-      icon: BookOpen,
-      title: "Books & Materials",
-      description: "Comprehensive learning resources aligned with international standards",
-      details: [
-        "Wide range of textbooks and digital resources",
-        "Interactive learning materials",
-        "Regularly updated curriculum content"
-      ],
-      color: "from-blue-500 to-indigo-600"
-    },
-    {
-      icon: Pencil,
-      title: "Stationery & Tools",
-      description: "Quality learning tools and supplies for every student",
-      details: [
-        "Premium writing materials",
-        "Art and craft supplies",
-        "Scientific calculators and geometry sets"
-      ],
-      color: "from-emerald-500 to-teal-600"
-    },
-    {
-      icon: Globe,
-      title: "Global Classroom",
-      description: "Educational excursions and international competitions",
-      details: [
-        "International student exchange programs",
-        "Global virtual classroom sessions",
-        "Participation in worldwide competitions"
-      ],
-      color: "from-amber-500 to-orange-500"
-    },
-    {
-      icon: CheckCircle,
-      title: "Fully Equipped",
-      description: "State-of-the-art facilities and modern learning equipment",
-      details: [
-        "Smart classrooms with projectors",
-        "Science and computer labs",
-        "Library with digital resources"
-      ],
-      color: "from-purple-500 to-pink-500"
-    },
-  ];
-
   const container = {
     hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
+    show: { opacity: 1, transition: { staggerChildren: 0.1 } },
   };
-
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100
-      }
-    }
+    hidden: { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
+        <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block mb-3 px-4 py-1.5 text-sm font-medium bg-blue-100 text-blue-600 rounded-full">
-            Learning Experience
+          <span className="inline-block mb-3 px-4 py-1.5 text-sm font-medium bg-blue-100 text-blue-700 rounded-full">
+            Our Curriculum
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Our Comprehensive <span className="text-blue-600">Curriculum</span>
+            A Well-Rounded Education
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Designed to nurture academic excellence and holistic development through innovative learning experiences
+          <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+            We offer a broad and balanced curriculum designed to develop every child academically, creatively, and socially.
           </p>
         </motion.div>
-        
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
+          {subjects.map((subject) => {
+            const Icon = subject.icon;
             return (
-              <motion.div 
-                key={index}
+              <motion.div
+                key={subject.title}
                 variants={item}
-                whileHover={{ y: -5 }}
-                className="h-full"
+                className="group rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300 bg-white"
               >
-                <div className="h-full bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-                  <div className={`h-2 bg-gradient-to-r ${feature.color}`} />
-                  <div className="p-6">
-                    <div className="flex items-center mb-4">
-                      <div className={`p-3 rounded-xl bg-gradient-to-br ${feature.color} text-white mr-4`}>
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-900">
-                        {feature.title}
-                      </h3>
-                    </div>
-                    <p className="text-gray-600 mb-4">
-                      {feature.description}
-                    </p>
-                    
-                    <ul className="space-y-2 mb-6">
-                      {feature.details.map((detail, i) => (
-                        <li key={i} className="flex items-start">
-                          <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                          <span className="text-gray-700">{detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    
-                    <button className="flex items-center text-blue-600 font-medium group-hover:text-blue-700 transition-colors">
-                      Learn more
-                      <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                    </button>
+                <div className={`w-12 h-12 rounded-xl ${subject.bg} flex items-center justify-center mb-4`}>
+                  <div className={`bg-gradient-to-br ${subject.color} p-2 rounded-lg`}>
+                    <Icon className="w-5 h-5 text-white" />
                   </div>
                 </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{subject.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{subject.description}</p>
               </motion.div>
             );
           })}
