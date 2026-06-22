@@ -21,34 +21,9 @@ import studentLibrary from "@/assets/student using the library.jpg";
 import studentWithBook from "@/assets/student with book.jpg";
 import studentsLibrary from "@/assets/students in the library.jpg";
 import teacherClassroom from "@/assets/teacher in the classroom.jpg";
-import mrsObiAdaobi from "@/assets/Mrs Obi Adaobi.jpg";
 import mrsOgbonna from "@/assets/Mrs Ogbonna.jpg";
 import mrsOkoilBridget from "@/assets/Mrs Okoil Bridget.jpg";
 import mrsOtubelu from "@/assets/Mrs Otubelu J.jpg";
-
-const allItems: GalleryItem[] = [
-  { id: 1,  src: teacherClassroom,    title: "Classroom Learning",          description: "A teacher engaging students during a lesson.",                  category: "academics",     date: "2024" },
-  { id: 2,  src: classroomReading,    title: "Reading Session",             description: "Students focused on their reading activity in class.",          category: "academics",     date: "2024" },
-  { id: 3,  src: studentReading,      title: "Independent Reading",         description: "A student deeply engaged in reading.",                          category: "academics",     date: "2024" },
-  { id: 4,  src: studentWithBook,     title: "Book Time",                   description: "A student enjoying a book in the classroom.",                   category: "academics",     date: "2024" },
-  { id: 5,  src: computerLab,         title: "Computer Laboratory",         description: "Our well-equipped ICT lab ready for technology lessons.",       category: "academics",     date: "2024" },
-  { id: 6,  src: studentComputerLab,  title: "ICT in Action",               description: "Students learning digital skills in the computer lab.",         category: "academics",     date: "2024" },
-  { id: 7,  src: studentLibrary,      title: "Library Research",            description: "Students making good use of the school library.",               category: "academics",     date: "2024" },
-  { id: 8,  src: studentsLibrary,     title: "Library Group Study",         description: "A group of students studying together in the library.",         category: "academics",     date: "2024" },
-  { id: 9,  src: libraryImage,        title: "School Library",              description: "A well-stocked library supporting student learning.",           category: "campus",        date: "2024" },
-  { id: 10, src: schoolBuilding,      title: "School Building",             description: "The main school building at INPSE.",                           category: "campus",        date: "2024" },
-  { id: 11, src: nurserySchool,       title: "Nursery School",              description: "The vibrant nursery school environment.",                       category: "campus",        date: "2024" },
-  { id: 12, src: nurserySectionImage, title: "Nursery Section",             description: "Inside the colourful nursery section.",                         category: "campus",        date: "2024" },
-  { id: 13, src: nurserySectionView,  title: "Nursery Section View",        description: "A wider view of the nursery section facilities.",               category: "campus",        date: "2024" },
-  { id: 14, src: primarySectionImage, title: "Primary Section",             description: "The primary section ready for another school day.",             category: "campus",        date: "2024" },
-  { id: 15, src: kids,                title: "School Activities",           description: "Students enjoying activities on the school grounds.",           category: "activities",    date: "2024" },
-  { id: 16, src: mrsObiAdaobi,        title: "Mrs Obi Adaobi",              description: "A dedicated member of our teaching staff.",                     category: "achievements",  date: "2024" },
-  { id: 17, src: mrsOgbonna,          title: "Mrs Ogbonna",                 description: "A committed educator shaping young minds at INPSE.",            category: "achievements",  date: "2024" },
-  { id: 18, src: mrsOkoilBridget,     title: "Mrs Okoil Bridget",           description: "An experienced teacher devoted to student success.",            category: "achievements",  date: "2024" },
-  { id: 19, src: mrsOtubelu,          title: "Mrs Otubelu J.",              description: "A passionate teacher making a difference every day.",           category: "achievements",  date: "2024" },
-];
-
-const PAGE_SIZE = 8;
 
 type GalleryItem = {
   id: number;
@@ -56,9 +31,27 @@ type GalleryItem = {
   title: string;
   description: string;
   category: string;
-  date: string;
 };
 
+const allItems: GalleryItem[] = [
+  { id: 1,  src: teacherClassroom,    title: "Classroom Learning",          description: "This photo captures a lively classroom moment where a teacher is guiding pupils through an interactive lesson, with students fully attentive and actively participating in the learning process.",               category: "academics" },
+  { id: 2,  src: classroomReading,    title: "Reading Session",             description: "Students are seen deeply focused during a guided reading session, building comprehension, confidence, and communication skills in a calm and supportive classroom setting.",                    category: "academics" },
+  { id: 3,  src: studentReading,      title: "Independent Reading",         description: "A student is pictured concentrating on personal reading time, showing the school’s strong culture of literacy, curiosity, and independent academic growth.",                                         category: "academics" },
+  { id: 4,  src: studentWithBook,     title: "Book Time",                   description: "This image highlights a joyful classroom literacy moment where a learner is engaged with a book, reinforcing creativity, vocabulary development, and a lifelong love of reading.",                           category: "academics" },
+  { id: 5,  src: computerLab,         title: "Computer Laboratory",         description: "A clear view of our modern ICT lab, equipped to provide students with practical digital exposure, foundational computer knowledge, and confidence using technology in education.",                           category: "academics" },
+  { id: 6,  src: studentComputerLab,  title: "ICT in Action",               description: "Students are actively working in the computer lab environment, applying digital skills through hands-on learning activities that prepare them for a technology-driven world.",                                       category: "academics" },
+  { id: 7,  src: studentLibrary,      title: "Library Research",            description: "A focused library scene showing students using books and resources for research and quiet study, reflecting academic discipline and a strong reading culture at INPSE.",                                            category: "academics" },
+  { id: 8,  src: studentsLibrary,     title: "Library Group Study",         description: "This photo presents a collaborative learning moment where students study together in the library, exchanging ideas and supporting one another in a structured environment.",                                              category: "academics" },
+  { id: 9,  src: libraryImage,        title: "School Library",              description: "The school library is shown as a warm and resource-rich space designed to encourage exploration, independent learning, and regular reading habits across all class levels.",                                                       category: "campus" },
+  { id: 10, src: schoolBuilding,      title: "School Building",             description: "A broad view of the main INPSE school building, representing a safe, organized, and welcoming campus environment where students learn, grow, and thrive every day.",                                                                   category: "campus" },
+  { id: 11, src: nurserySchool,       title: "Nursery School",              description: "This image showcases the nursery section atmosphere, carefully arranged to be bright, child-friendly, and development-focused for early learners beginning their educational journey.",                                                           category: "campus" },
+  { id: 12, src: nurserySectionImage, title: "Nursery Section",             description: "Inside the nursery area, the classroom setup reflects comfort, creativity, and age-appropriate learning support that helps young children develop socially and academically.",                                                         category: "campus" },
+  { id: 13, src: nurserySectionView,  title: "Nursery Section View",        description: "A wider campus perspective of the nursery facilities, showing well-organized learning spaces that support early childhood development, safety, and active participation.",                                                                     category: "campus" },
+  { id: 14, src: primarySectionImage, title: "Primary Section",             description: "The primary section is presented as a structured and engaging environment where pupils build core competencies in literacy, numeracy, science, and character formation.",                                                                             category: "campus" },
+  { id: 15, src: kids,                title: "School Activities",           description: "Students are captured enjoying supervised school activities, reflecting a balanced educational experience that combines academics with social interaction, confidence-building, and fun.",                                                            category: "activities" },
+];
+
+const PAGE_SIZE = 8;
 
 const categories = [
   { id: "all", name: "All Photos", icon: <Star className="w-4 h-4" /> },
@@ -221,9 +214,8 @@ const Gallery = () => {
                     {/* Card info */}
                     <div className="p-4">
                       <h3 className="font-bold text-gray-800 text-base mb-1">{item.title}</h3>
-                      <p className="text-sm text-gray-500 mb-3 line-clamp-2">{item.description}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium px-2.5 py-1 bg-blue-100 text-blue-700 rounded-full">{item.date}</span>
+                      <p className="text-sm text-gray-500 mb-3 line-clamp-4">{item.description}</p>
+                      <div className="flex items-center justify-end">
                         <button
                           className="p-1.5 rounded-full bg-gray-100 text-gray-500 hover:bg-blue-100 hover:text-blue-600 transition-colors"
                           title={`Share ${item.title}`}
@@ -301,7 +293,6 @@ const Gallery = () => {
               <div className="p-5 bg-gray-900 text-white">
                 <h3 className="font-bold text-lg mb-1">{lightboxItem.title}</h3>
                 <p className="text-gray-300 text-sm">{lightboxItem.description}</p>
-                <span className="mt-2 inline-block text-xs px-2.5 py-1 bg-blue-600 rounded-full">{lightboxItem.date}</span>
               </div>
             </div>
           )}

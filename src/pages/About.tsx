@@ -54,8 +54,7 @@ const About = () => {
   ];
 
   const stats = [
-    { value: '1000+', label: 'Students', icon: <GraduationCap /> },
-    { value: '3', label: 'Programs', icon: <Book /> },
+    { value: '500+', label: 'Students', icon: <GraduationCap /> },
     { value: 'High', label: 'Acceptance Rate', icon: <Star /> },
     { value: 'Enugu', label: 'Location', icon: <MapPin /> }
   ];
@@ -106,7 +105,7 @@ const About = () => {
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div 
-              className="grid grid-cols-2 md:grid-cols-4 gap-8"
+              className="grid grid-cols-2 md:grid-cols-3 gap-8"
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"

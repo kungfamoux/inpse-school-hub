@@ -1,45 +1,42 @@
-// src/components/home/HeroSection.tsx
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles, BookOpen, Music, Monitor, School, Book } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import school1 from "@/assets/school building image.jpg";
 import school2 from "@/assets/nurserysection.jpg";
 import libraryImg from "@/assets/student using the library.jpg";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 
+const slides = [
+  {
+    image: school1,
+    title: "Excellence in Early and Primary Education",
+    description:
+      "INPSE provides a disciplined, nurturing environment where every child is guided to grow academically, socially, and morally.",
+    buttonText: "Explore Admissions",
+    buttonTo: "/contact",
+  },
+  {
+    image: libraryImg,
+    title: "A Learning Culture Built on Strong Foundations",
+    description:
+      "From literacy to digital skills, our students are equipped with the tools and support they need to thrive in a changing world.",
+    buttonText: "View Academic Life",
+    buttonTo: "/about",
+  },
+  {
+    image: school2,
+    title: "Safe Campus. Dedicated Teachers. Lasting Impact.",
+    description:
+      "Our experienced educators and structured programs create a balanced school experience that prepares children for long-term success.",
+    buttonText: "Discover Our School",
+    buttonTo: "/about",
+  },
+];
+
 const HeroSection = () => {
   const [currentImage, setCurrentImage] = useState(0);
-  const [showConfetti, setShowConfetti] = useState(false);
 
-  const slides = [
-    {
-      image: school1,
-      title: "Welcome to Our School",
-      description: "Where learning is an adventure!",
-      buttonText: "Start Your Journey",
-      buttonTo: "/admissions",
-      icon: <Sparkles className="w-6 h-6" />,
-    },
-    {
-      image: libraryImg,
-      title: "Learning Resources",
-      description: "Explore our well-stocked library and learning materials!",
-      buttonText: "Discover More",
-      buttonTo: "/about",
-      icon: <BookOpen className="w-6 h-6" />,
-    },
-    {
-      image: school2,
-      title: "Quality Education",
-      description: "Excellence in teaching and learning since our founding",
-      buttonText: "Learn About Us",
-      buttonTo: "/about",
-      icon: <BookOpen className="w-6 h-6" />,
-    },
-  ];
-
-  // Fixed: use functional update to avoid stale closure
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % slides.length);
@@ -50,65 +47,37 @@ const HeroSection = () => {
   const nextSlide = () => setCurrentImage((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setCurrentImage((prev) => (prev - 1 + slides.length) % slides.length);
 
-  // Fixed: cleanup confetti via useEffect to avoid memory leak
-  useEffect(() => {
-    if (!showConfetti) return;
-    const t = setTimeout(() => setShowConfetti(false), 3500);
-    return () => clearTimeout(t);
-  }, [showConfetti]);
-
   return (
-    <section className="relative h-[600px] overflow-hidden">
-      {/* Animated Background */}
+    <section className="relative h-[680px] overflow-hidden bg-slate-950">
       <div className="absolute inset-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentImage}
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${slides[currentImage].image})` }}
-            initial={{ opacity: 0, scale: 1.1 }}
+            initial={{ opacity: 0, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.9 }}
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/70 to-purple-900/50" />
       </div>
 
-      {/* Mascot Character */}
-      <motion.div
-        className="absolute bottom-0 right-10 z-20 hidden lg:block"
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-      >
-        <div className="relative">
-          <div className="w-48 h-48 bg-yellow-300 rounded-full flex items-center justify-center">
-            <span className="text-6xl" role="img" aria-label="Teacher">👩‍🏫</span>
-          </div>
-          <motion.div
-            className="absolute -top-4 -right-4 bg-white rounded-full p-2 shadow-lg"
-            animate={{ scale: [1, 1.1, 1], rotate: [0, 10, -10, 0] }}
-            transition={{ repeat: Infinity, repeatType: "reverse", duration: 2 }}
-          >
-            <Sparkles className="w-8 h-8 text-yellow-400" />
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-12 max-w-6xl mx-auto">
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex flex-col justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentImage}
-            className="text-white max-w-2xl"
+            className="text-white max-w-3xl"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -20, opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
+            <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs tracking-[0.2em] uppercase text-blue-100">
+              International Nursery & Primary School Enugu
+            </span>
             <motion.h1
-              className="text-4xl md:text-6xl font-bold mb-4 leading-tight"
+              className="mt-6 text-4xl md:text-6xl font-semibold leading-tight"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
@@ -116,7 +85,7 @@ const HeroSection = () => {
               {slides[currentImage].title}
             </motion.h1>
             <motion.p
-              className="text-xl md:text-2xl mb-8 max-w-lg"
+              className="mt-5 text-lg md:text-xl text-slate-100/90 max-w-2xl leading-relaxed"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4 }}
@@ -124,95 +93,78 @@ const HeroSection = () => {
               {slides[currentImage].description}
             </motion.p>
             <motion.div
+              className="mt-9 flex flex-wrap gap-4"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
               <Button
                 size="lg"
-                className="bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-lg font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
+                className="bg-white text-slate-900 hover:bg-slate-100 text-base font-semibold px-8 py-6 rounded-md shadow-lg"
                 asChild
-                onClick={() => setShowConfetti(true)}
               >
                 <Link to={slides[currentImage].buttonTo}>
-                  {slides[currentImage].icon}
                   {slides[currentImage].buttonText}
-                  <motion.span
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.5 }}
-                  >
-                    →
-                  </motion.span>
                 </Link>
               </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white text-base font-semibold px-8 py-6 rounded-md"
+                asChild
+              >
+                <Link to="/gallery">View Gallery</Link>
+              </Button>
+            </motion.div>
+
+            <motion.div
+              className="mt-10 grid grid-cols-3 gap-6 max-w-xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.75, duration: 0.5 }}
+            >
+              <div>
+                <p className="text-2xl md:text-3xl font-semibold">20+</p>
+                <p className="text-xs md:text-sm text-slate-200/80">Years of Service</p>
+              </div>
+              <div>
+                <p className="text-2xl md:text-3xl font-semibold">Qualified</p>
+                <p className="text-xs md:text-sm text-slate-200/80">Teaching Team</p>
+              </div>
+              <div>
+                <p className="text-2xl md:text-3xl font-semibold">Safe</p>
+                <p className="text-xs md:text-sm text-slate-200/80">Learning Environment</p>
+              </div>
             </motion.div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation Dots */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+        <div className="absolute bottom-8 left-6 sm:left-10 lg:left-14 flex gap-2">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentImage(index)}
-              className={`h-3 rounded-full transition-all ${currentImage === index ? "bg-yellow-400 w-8" : "bg-white/50 w-3"}`}
+              className={`h-2 rounded-full transition-all ${currentImage === index ? "bg-white w-10" : "bg-white/50 w-4"}`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
         </div>
 
-        {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all"
+          className="absolute right-20 bottom-6 bg-white/15 hover:bg-white/30 text-white p-2.5 rounded-md transition-all"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all"
+          className="absolute right-6 bottom-6 bg-white/15 hover:bg-white/30 text-white p-2.5 rounded-md transition-all"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5" />
         </button>
       </div>
-
-      {/* Confetti Effect */}
-      <AnimatePresence>
-        {showConfetti && (
-          <motion.div
-            className="absolute inset-0 pointer-events-none z-30"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            {[...Array(50)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute text-2xl"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `-5%`,
-                }}
-                initial={{ y: 0, opacity: 0 }}
-                animate={{
-                  y: "110vh",
-                  opacity: [0, 1, 1, 0],
-                  rotate: Math.random() * 720 - 360,
-                }}
-                transition={{
-                  duration: Math.random() * 2 + 1.5,
-                  delay: Math.random() * 0.8,
-                  ease: "linear",
-                }}
-              >
-                {["🎉", "✨", "🎈", "🎊", "👏", "🎨", "📚", "🎯", "🏆", "🌟"][Math.floor(Math.random() * 10)]}
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

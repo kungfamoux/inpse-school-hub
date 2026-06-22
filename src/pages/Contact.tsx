@@ -44,10 +44,6 @@ const faqs = [
     answer: "We require a completed application form, birth certificate, passport photograph, and previous school records where applicable. Visit our Admissions page for full details.",
   },
   {
-    question: "Do you offer scholarships?",
-    answer: "Yes, we offer merit-based scholarships for exceptional students. Contact our admissions office for eligibility criteria and application details.",
-  },
-  {
     question: "What extracurricular activities are available?",
     answer: "We offer a wide range of activities including sports, music, French language, arts, and computing clubs to cater to diverse student interests.",
   },

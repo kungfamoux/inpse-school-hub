@@ -114,7 +114,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="border-t border-primary-foreground/20 mt-12 pt-8 text-center text-sm opacity-80">
           <p>© {currentYear} International Nursery and Primary School Enugu. All rights reserved.</p>
-
+          <p className="mt-2">Website created by EDUCORE.NIG.</p>
         </div>
       </div>
     </footer>
