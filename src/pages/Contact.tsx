@@ -6,9 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Clock, Send, Facebook, Twitter, Instagram, Linkedin, MessageSquare, AlertCircle, CheckCircle } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Mail, Phone, MapPin, Clock, Send, Facebook, Twitter, Instagram, Linkedin, MessageSquare, AlertCircle, CheckCircle, X } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import styles from "./Contact.module.css";
+
+// EmailJS configuration
+const EMAILJS_SERVICE_ID = "service_tgb5k4m";
+const EMAILJS_TEMPLATE_ID = "template_dd0pvhc";
+const EMAILJS_PUBLIC_KEY = "MFt2NtihwpRa3Qka7";
 
 type Status = { type: "success" | "error" | null; message: string };
 
@@ -28,8 +34,8 @@ const contactInfo = [
   {
     icon: <Mail className="h-6 w-6 text-primary" />,
     title: "Email Us",
-    content: "info@inpse.com\ninps@yahoo.com",
-    link: "mailto:info@inpse.com",
+    content: "info@inpse.com\ni.inps@yahoo.com",
+    link: "mailto:i.inps@yahoo.com",
   },
   {
     icon: <Clock className="h-6 w-6 text-primary" />,
@@ -60,10 +66,12 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<Status>({ type: null, message: "" });
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
 
   const [visitData, setVisitData] = useState({ name: "", email: "", date: "", time: "", purpose: "" });
   const [visitSubmitting, setVisitSubmitting] = useState(false);
   const [visitStatus, setVisitStatus] = useState<Status>({ type: null, message: "" });
+  const [showVisitSuccessDialog, setShowVisitSuccessDialog] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -75,10 +83,25 @@ const Contact = () => {
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
     try {
-      await new Promise((res) => setTimeout(res, 1500));
+      const emailjs = (await import("@emailjs/browser")).default;
+      const response = await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          phone: formData.phone,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      console.log("EmailJS response:", response);
+
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-      setSubmitStatus({ type: "success", message: "Your message has been sent! We'll get back to you soon." });
-    } catch {
+      setShowSuccessDialog(true);
+    } catch (error) {
+      console.error("EmailJS error:", error);
       setSubmitStatus({ type: "error", message: "Something went wrong. Please try again later." });
     } finally {
       setIsSubmitting(false);
@@ -95,10 +118,25 @@ const Contact = () => {
     setVisitSubmitting(true);
     setVisitStatus({ type: null, message: "" });
     try {
-      await new Promise((res) => setTimeout(res, 1500));
+      const emailjs = (await import("@emailjs/browser")).default;
+      const response = await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: visitData.name,
+          from_email: visitData.email,
+          visit_date: visitData.date,
+          visit_time: visitData.time,
+          purpose: visitData.purpose,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      console.log("EmailJS response:", response);
+
       setVisitData({ name: "", email: "", date: "", time: "", purpose: "" });
-      setVisitStatus({ type: "success", message: "Your visit request has been received! We'll confirm your appointment by email." });
-    } catch {
+      setShowVisitSuccessDialog(true);
+    } catch (error) {
+      console.error("EmailJS error:", error);
       setVisitStatus({ type: "error", message: "Something went wrong. Please try again later." });
     } finally {
       setVisitSubmitting(false);
@@ -386,6 +424,46 @@ const Contact = () => {
         </section>
       </main>
       <Footer />
+
+      {/* Success Dialog for Contact Form */}
+      <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="flex flex-col items-center text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <CheckCircle className="w-8 h-8 text-green-600" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-gray-900">Message Sent Successfully!</DialogTitle>
+            </div>
+          </DialogHeader>
+          <div className="text-center py-4">
+            <p className="text-gray-600 mb-6">Thank you for reaching out. We have received your message and will respond to you via email shortly.</p>
+            <Button onClick={() => setShowSuccessDialog(false)} className="w-full bg-green-600 hover:bg-green-700">
+              Close
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Success Dialog for Visit Form */}
+      <Dialog open={showVisitSuccessDialog} onOpenChange={setShowVisitSuccessDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="flex flex-col items-center text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <CheckCircle className="w-8 h-8 text-green-600" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-gray-900">Visit Request Sent!</DialogTitle>
+            </div>
+          </DialogHeader>
+          <div className="text-center py-4">
+            <p className="text-gray-600 mb-6">Thank you for your interest in visiting our school. We will confirm your appointment via email shortly.</p>
+            <Button onClick={() => setShowVisitSuccessDialog(false)} className="w-full bg-green-600 hover:bg-green-700">
+              Close
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
