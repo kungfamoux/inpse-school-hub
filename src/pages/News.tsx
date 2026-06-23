@@ -128,9 +128,9 @@ const News = () => {
                 </p>
                 <div className="grid md:grid-cols-3 gap-4">
                   {[
-                    { label: "Check Assignments", href: "https://portal.inpse.com" },
-                    { label: "Submit Assignments", href: "https://portal.inpse.com" },
-                    { label: "View Results", href: "https://portal.inpse.com" },
+                    { label: "Check Assignments", href: "" },
+                    { label: "Submit Assignments", href: "" },
+                    { label: "View Results", href: "" },
                   ].map((btn, i) => (
                     <Button key={i} variant="outline" className="h-auto py-4 flex flex-col items-center gap-2" asChild>
                       <a href={btn.href} target="_blank" rel="noopener noreferrer">
