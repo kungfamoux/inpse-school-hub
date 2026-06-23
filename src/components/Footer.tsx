@@ -18,7 +18,7 @@ const Footer = () => {
               <h3 className="text-xl font-bold">INPSE</h3>
             </div>
             <p className="text-sm opacity-90">
-              International Nursery and Primary School Enugu — Nurturing Excellence in Education since 2005.
+              International Nursery and Primary School Enugu — Nurturing Excellence in Education since 1985.
             </p>
             <div className="flex space-x-4 pt-2">
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-foreground transition-colors" aria-label="Facebook">
