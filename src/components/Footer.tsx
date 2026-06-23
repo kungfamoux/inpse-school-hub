@@ -66,8 +66,8 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <Mail className="h-5 w-5 mt-0.5 flex-shrink-0" />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:info@inpse.com" className="hover:underline">info@inpse.com</a>
-                  <a href="mailto:inps@yahoo.com" className="hover:underline">inps@yahoo.com</a>
+                  <a href="mailto:info@inpse.com" className="hover:underline">Principal's Email</a>
+                  <a href="mailto:i.inps@yahoo.com" className="hover:underline">i.inps@yahoo.com</a>
                 </div>
               </li>
               <li className="flex items-center space-x-3">
