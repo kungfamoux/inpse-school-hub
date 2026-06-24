@@ -1,103 +1,94 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Award, Heart, TrendingUp, Trophy } from "lucide-react";
+import { Award, Heart, TrendingUp, Trophy, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const ValuesSection = () => {
   const values = [
     {
-      icon: <Heart className="h-8 w-8" />,
-      title: "Our Values",
-      description: "We instill hard-work and honesty in every student, creating a foundation for lifelong success.",
-      color: "from-pink-500 to-rose-500",
-      emoji: "✨",
+      icon: <Heart className="h-6 w-6" />,
+      title: "Core Values",
+      description: "We instill integrity, discipline, and excellence in every student, building character that lasts a lifetime.",
+      color: "from-amber-500 to-amber-600",
       link: "/about",
     },
     {
-      icon: <TrendingUp className="h-8 w-8" />,
-      title: "Why Parents Choose Us",
-      description: "Our reputation for excellence and commitment to each child's individual growth sets us apart.",
-      color: "from-blue-500 to-indigo-600",
-      emoji: "👪",
+      icon: <TrendingUp className="h-6 w-6" />,
+      title: "Parent Trust",
+      description: "Our reputation for excellence and commitment to each child's individual growth has earned parents' confidence.",
+      color: "from-slate-600 to-slate-700",
       link: "/about",
     },
     {
-      icon: <Trophy className="h-8 w-8" />,
-      title: "Award-Winning Excellence",
-      description: "Recent winner of the Mathematics Nigerian Award, demonstrating our academic excellence.",
-      color: "from-amber-400 to-yellow-500",
-      emoji: "🏆",
+      icon: <Trophy className="h-6 w-6" />,
+      title: "Academic Excellence",
+      description: "Consistent top performance in national competitions and assessments, including MAN Olympiad achievements.",
+      color: "from-amber-500 to-amber-600",
       link: "/news",
     },
     {
-      icon: <Award className="h-8 w-8" />,
-      title: "Proven Track Record",
-      description: "Consistently producing outstanding results in academics and character development.",
-      color: "from-emerald-500 to-teal-600",
-      emoji: "📈",
+      icon: <Award className="h-6 w-6" />,
+      title: "Proven Results",
+      description: "Two decades of producing outstanding students who excel academically and demonstrate strong character.",
+      color: "from-slate-600 to-slate-700",
       link: "/about",
     },
   ];
 
   const container = {
     hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.2 } },
+    show: { opacity: 1, transition: { staggerChildren: 0.15 } },
   };
 
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100 } },
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-b from-blue-50 to-white">
+    <section className="py-20 md:py-28 bg-slate-50">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <span className="inline-block mb-3 px-4 py-1.5 text-sm font-medium bg-blue-100 text-blue-600 rounded-full">
-            Why Choose Us
+          <span className="inline-block mb-4 px-5 py-2 text-sm font-semibold tracking-wider uppercase text-amber-600 bg-amber-50 rounded-full border border-amber-200">
+            Our Distinction
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Why INPSE? <span className="text-blue-600">Excellence in Education</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+            Excellence in <span className="text-amber-600">Every Aspect</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Discover what makes our school the perfect choice for your child's educational journey
+          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            Discover the pillars that make INPSE the premier choice for your child's educational journey
           </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-100px" }}
         >
           {values.map((value, index) => (
-            <motion.div key={index} variants={item} whileHover={{ y: -5 }} className="h-full">
-              <Card className="h-full border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-                <div className={`h-2 bg-gradient-to-r ${value.color}`} />
+            <motion.div key={index} variants={item} whileHover={{ y: -8 }} className="h-full">
+              <Card className="h-full border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-400 overflow-hidden group">
+                <div className={`h-1.5 bg-gradient-to-r ${value.color}`} />
                 <CardContent className="pt-8 pb-8 px-6">
-                  <div className="flex items-center mb-4">
-                    <div className={`p-3 rounded-xl bg-gradient-to-br ${value.color} text-white mr-4`}>
-                      {value.icon}
-                    </div>
-                    <span className="text-3xl" role="img" aria-hidden="true">{value.emoji}</span>
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${value.color} text-white flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    {value.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{value.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
+                  <p className="text-slate-600 leading-relaxed mb-5">{value.description}</p>
                   <Link
                     to={value.link}
-                    className="mt-4 flex items-center text-blue-600 font-medium group-hover:translate-x-1 transition-transform duration-300"
+                    className="inline-flex items-center text-amber-600 font-semibold group-hover:translate-x-1 transition-transform duration-300 text-sm"
                   >
-                    Learn more
-                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+                    Discover More
+                    <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </CardContent>
               </Card>

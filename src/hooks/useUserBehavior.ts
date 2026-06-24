@@ -66,8 +66,7 @@ export const useUserBehavior = () => {
       '/contact': 'contact',
       '/about': 'curriculum',
       '/gallery': 'facilities',
-      '/news': 'activities',
-      '/portal': 'admissions'
+      '/news': 'activities'
     };
 
     const category = categoryMap[page];

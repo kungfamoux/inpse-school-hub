@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/home/HeroSection";
 import ValuesSection from "@/components/home/ValuesSection";
 import CurriculumSection from "@/components/home/CurriculumSection";
-import EnrollmentSection from "@/components/home/EnrollmentSection";
 import GetInvolvedSection from "@/components/home/GetInvolvedSection";
 import PersonalizedRecommendations from "@/components/PersonalizedRecommendations";
 import { useUserBehavior } from "@/hooks/useUserBehavior";
@@ -23,7 +22,6 @@ const Index = () => {
         <HeroSection />
         <ValuesSection />
         <CurriculumSection />
-        <EnrollmentSection />
         <GetInvolvedSection />
       </main>
       <Footer />

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Award, Users, Shield } from "lucide-react";
 import school1 from "@/assets/school building image.jpg";
 import school2 from "@/assets/nurserysection.jpg";
 import libraryImg from "@/assets/student using the library.jpg";
@@ -10,27 +10,27 @@ import { Link } from "react-router-dom";
 const slides = [
   {
     image: school1,
-    title: "Excellence in Early and Primary Education",
+    title: "Nurturing Excellence Since 1985",
     description:
-      "INPSE provides a disciplined, nurturing environment where every child is guided to grow academically, socially, and morally.",
-    buttonText: "Explore Admissions",
+      "Providing a world-class education that builds character, fosters creativity, and prepares students for a bright future.",
+    buttonText: "Begin Your Journey",
     buttonTo: "/contact",
   },
   {
     image: libraryImg,
-    title: "A Learning Culture Built on Strong Foundations",
+    title: "Where Every Child Thrives",
     description:
-      "From literacy to digital skills, our students are equipped with the tools and support they need to thrive in a changing world.",
-    buttonText: "View Academic Life",
+      "Our holistic approach combines academic excellence with moral development, creating well-rounded individuals ready to lead.",
+    buttonText: "Discover Our Approach",
     buttonTo: "/about",
   },
   {
     image: school2,
-    title: "Safe Campus. Dedicated Teachers. Lasting Impact.",
+    title: "A Legacy of Educational Excellence",
     description:
-      "Our experienced educators and structured programs create a balanced school experience that prepares children for long-term success.",
-    buttonText: "Discover Our School",
-    buttonTo: "/about",
+      "Join a community dedicated to nurturing young minds through innovative teaching, modern facilities, and unwavering commitment.",
+    buttonText: "Join Our Family",
+    buttonTo: "/contact",
   },
 ];
 
@@ -40,7 +40,7 @@ const HeroSection = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    }, 7000);
     return () => clearInterval(timer);
   }, [slides.length]);
 
@@ -48,19 +48,30 @@ const HeroSection = () => {
   const prevSlide = () => setCurrentImage((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section className="relative h-[500px] md:h-[600px] lg:h-[680px] overflow-hidden bg-slate-950">
+    <section className="relative h-[600px] md:h-[700px] lg:h-[750px] overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }}></div>
+      </div>
+
+      {/* Image Slider */}
       <div className="absolute inset-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentImage}
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${slides[currentImage].image})` }}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1 }}
-            transition={{ duration: 0.9 }}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 0.7, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 1.2 }}
           />
         </AnimatePresence>
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/40" />
       </div>
 
       <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 flex flex-col justify-center">
@@ -68,39 +79,48 @@ const HeroSection = () => {
           <motion.div
             key={currentImage}
             className="text-white max-w-full md:max-w-3xl"
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.5 }}
+            exit={{ y: -30, opacity: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[10px] sm:text-xs tracking-[0.2em] uppercase text-blue-100">
-              International Nursery & Primary School Enugu
-            </span>
+            <motion.div
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-400/30 bg-amber-400/10 backdrop-blur-sm"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.1 }}
+            >
+              <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
+              <span className="text-xs tracking-[0.2em] uppercase text-amber-200">Est. 2004</span>
+            </motion.div>
+            
             <motion.h1
-              className="mt-4 sm:mt-6 text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-semibold leading-tight"
+              className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-tight tracking-tight"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
             >
               {slides[currentImage].title}
             </motion.h1>
+            
             <motion.p
-              className="mt-3 sm:mt-5 text-sm sm:text-base md:text-lg lg:text-xl text-slate-100/90 max-w-full md:max-w-2xl leading-relaxed"
+              className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl lg:text-2xl text-slate-200 max-w-full md:max-w-2xl leading-relaxed font-light"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
               {slides[currentImage].description}
             </motion.p>
+            
             <motion.div
-              className="mt-6 sm:mt-9 flex flex-col sm:flex-wrap sm:flex-row gap-3 sm:gap-4"
+              className="mt-8 sm:mt-10 flex flex-col sm:flex-wrap sm:flex-row gap-4"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
               <Button
                 size="lg"
-                className="bg-white text-slate-900 hover:bg-slate-100 text-sm sm:text-base font-semibold px-6 py-3 sm:px-8 sm:py-6 rounded-md shadow-lg w-full sm:w-auto"
+                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 text-sm sm:text-base font-semibold px-8 py-4 sm:px-10 sm:py-5 rounded-lg shadow-xl shadow-amber-500/20 w-full sm:w-auto border-2 border-amber-400/50"
                 asChild
               >
                 <Link to={slides[currentImage].buttonTo}>
@@ -110,59 +130,71 @@ const HeroSection = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white text-sm sm:text-base font-semibold px-6 py-3 sm:px-8 sm:py-6 rounded-md w-full sm:w-auto"
+                className="border-2 border-white/30 bg-white/5 text-white hover:bg-white/10 hover:border-white/50 text-sm sm:text-base font-semibold px-8 py-4 sm:px-10 sm:py-5 rounded-lg backdrop-blur-sm w-full sm:w-auto"
                 asChild
               >
-                <Link to="/gallery">View Gallery</Link>
+                <Link to="/about">Learn More</Link>
               </Button>
             </motion.div>
 
+            {/* Stats */}
             <motion.div
-              className="mt-6 sm:mt-10 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.75, duration: 0.5 }}
+              className="mt-12 sm:mt-16 grid grid-cols-3 gap-6 sm:gap-8 max-w-2xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-semibold">20+</p>
-                <p className="text-[10px] sm:text-xs md:text-sm text-slate-200/80">Years of Service</p>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Award className="h-5 w-5 text-amber-400" />
+                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">20+</p>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Years of Excellence</p>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-semibold">Qualified</p>
-                <p className="text-[10px] sm:text-xs md:text-sm text-slate-200/80">Teaching Team</p>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Users className="h-5 w-5 text-amber-400" />
+                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">500+</p>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Students Enrolled</p>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl md:text-3xl font-semibold">Safe</p>
-                <p className="text-[10px] sm:text-xs md:text-sm text-slate-200/80">Learning Environment</p>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Shield className="h-5 w-5 text-amber-400" />
+                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">100%</p>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Safe Environment</p>
               </div>
             </motion.div>
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-6 md:left-10 lg:left-14 flex gap-2">
+        {/* Navigation Dots */}
+        <div className="absolute bottom-8 sm:bottom-12 left-4 sm:left-6 md:left-10 lg:left-14 flex gap-3">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentImage(index)}
-              className={`h-2 rounded-full transition-all ${currentImage === index ? "bg-white w-10" : "bg-white/50 w-4"}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${currentImage === index ? "bg-amber-400 w-12" : "bg-white/30 w-6 hover:bg-white/50"}`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
         </div>
 
+        {/* Arrow Navigation */}
         <button
           onClick={prevSlide}
-          className="hidden sm:flex absolute right-16 md:right-20 bottom-4 sm:bottom-6 bg-white/15 hover:bg-white/30 text-white p-2 sm:p-2.5 rounded-md transition-all"
+          className="hidden sm:flex absolute right-20 md:right-24 bottom-8 sm:bottom-12 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-6 h-6" />
         </button>
         <button
           onClick={nextSlide}
-          className="hidden sm:flex absolute right-4 sm:right-6 bottom-4 sm:bottom-6 bg-white/15 hover:bg-white/30 text-white p-2 sm:p-2.5 rounded-md transition-all"
+          className="hidden sm:flex absolute right-6 sm:right-8 bottom-8 sm:bottom-12 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className="w-6 h-6" />
         </button>
       </div>
     </section>

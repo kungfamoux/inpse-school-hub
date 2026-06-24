@@ -18,10 +18,6 @@ const recommendationLabels: Record<string, { title: string; description: string 
     title: 'View Our Facilities',
     description: 'See photos of our classrooms, library, and campus'
   },
-  '/portal': {
-    title: 'Parent Portal',
-    description: 'Access student information and manage your account'
-  },
   '/news': {
     title: 'Latest News & Events',
     description: 'Stay updated with school achievements and activities'
