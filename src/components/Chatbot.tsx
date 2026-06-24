@@ -340,7 +340,7 @@ const Chatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 sm:w-[420px] sm:max-h-[650px] max-h-[85vh] shadow-2xl z-50 flex flex-col border-2 border-blue-200 overflow-hidden rounded-2xl">
+        <Card className="fixed bottom-0 right-0 left-0 sm:left-auto sm:bottom-6 sm:right-6 sm:w-[420px] sm:max-h-[650px] h-[85vh] sm:h-auto shadow-2xl z-50 flex flex-col border-2 border-blue-200 overflow-hidden rounded-t-2xl sm:rounded-2xl">
           {/* Header with gradient and pattern */}
           <CardHeader className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white p-4 sm:p-5 border-b border-blue-400 relative overflow-hidden">
             {/* Background pattern */}
