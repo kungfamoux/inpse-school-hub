@@ -5,8 +5,17 @@ import ValuesSection from "@/components/home/ValuesSection";
 import CurriculumSection from "@/components/home/CurriculumSection";
 import EnrollmentSection from "@/components/home/EnrollmentSection";
 import GetInvolvedSection from "@/components/home/GetInvolvedSection";
+import PersonalizedRecommendations from "@/components/PersonalizedRecommendations";
+import { useUserBehavior } from "@/hooks/useUserBehavior";
+import { useEffect } from "react";
 
 const Index = () => {
+  const { trackEvent } = useUserBehavior();
+
+  useEffect(() => {
+    trackEvent('/', 'page_view');
+  }, [trackEvent]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
@@ -18,6 +27,7 @@ const Index = () => {
         <GetInvolvedSection />
       </main>
       <Footer />
+      <PersonalizedRecommendations />
     </div>
   );
 };

@@ -1,10 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Search, Heart, Share2, Star, Smile, BookOpen, Music, Calendar, Home, Award, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useUserBehavior } from "@/hooks/useUserBehavior";
 
 import classroomReading from "@/assets/classroom reading.jpg";
 import computerLab from "@/assets/computer lab.jpg";
@@ -110,6 +111,12 @@ const Gallery = () => {
     hidden: { opacity: 0, y: 20 },
     visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: (i % PAGE_SIZE) * 0.07, duration: 0.4 } }),
   };
+
+  const { trackEvent } = useUserBehavior();
+
+  useEffect(() => {
+    trackEvent('/gallery', 'page_view');
+  }, [trackEvent]);
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">

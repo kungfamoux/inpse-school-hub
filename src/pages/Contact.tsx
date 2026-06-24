@@ -10,6 +10,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Mail, Phone, MapPin, Clock, Send, Facebook, Twitter, Instagram, Linkedin, MessageSquare, AlertCircle, CheckCircle, X } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import styles from "./Contact.module.css";
+import { useUserBehavior } from "@/hooks/useUserBehavior";
+import { useEffect } from "react";
 
 // EmailJS configuration
 const EMAILJS_SERVICE_ID = "service_tgb5k4m";
@@ -63,6 +65,12 @@ const selectClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
 
 const Contact = () => {
+  const { trackEvent } = useUserBehavior();
+
+  useEffect(() => {
+    trackEvent('/contact', 'page_view');
+  }, [trackEvent]);
+
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<Status>({ type: null, message: "" });

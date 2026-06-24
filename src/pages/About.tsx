@@ -2,8 +2,16 @@ import { motion } from 'framer-motion';
 import { BookOpen, Lightbulb, Target, Award, Users, Globe, Heart, Star, GraduationCap, Book, School, Home, MapPin, CheckCircle } from 'lucide-react';
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useUserBehavior } from "@/hooks/useUserBehavior";
+import { useEffect } from "react";
 
 const About = () => {
+  const { trackEvent } = useUserBehavior();
+
+  useEffect(() => {
+    trackEvent('/about', 'page_view');
+  }, [trackEvent]);
+
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
     visible: {

@@ -11,7 +11,7 @@ const Navigation = () => {
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About Us" },
-    { to: "/news", label: "News" },
+    { to: "/news", label: "Newsletter" },
     { to: "/gallery", label: "Gallery" },
     { to: "/contact", label: "Contact Us" },
     { to: "/portal", label: "Portal" },

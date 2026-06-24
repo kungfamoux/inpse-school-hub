@@ -3,8 +3,16 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, UserPlus, UserCheck, FileText } from "lucide-react";
+import { useUserBehavior } from "@/hooks/useUserBehavior";
+import { useEffect } from "react";
 
 const Portal = () => {
+  const { trackEvent } = useUserBehavior();
+
+  useEffect(() => {
+    trackEvent('/portal', 'page_view');
+  }, [trackEvent]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
