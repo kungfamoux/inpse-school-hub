@@ -282,7 +282,7 @@ const Chatbot = () => {
 
   if (showCallback) {
     return (
-      <Card className="fixed bottom-4 right-4 w-96 max-h-[500px] shadow-2xl z-50">
+      <Card className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 max-h-[500px] shadow-2xl z-50">
         <CardHeader className="bg-blue-600 text-white">
           <div className="flex items-center justify-between">
             <CardTitle className="text-lg">Schedule Callback</CardTitle>
@@ -317,21 +317,21 @@ const Chatbot = () => {
             {/* Pulse animation ring */}
             <div className="absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-75"></div>
             <div className="absolute inset-0 bg-blue-400 rounded-full animate-pulse opacity-50"></div>
-            
+
             {/* Main button */}
             <Button
               onClick={() => setIsOpen(true)}
-              className="relative w-16 h-16 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-2xl border-4 border-white transform hover:scale-110 transition-all duration-300"
+              className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-2xl border-4 border-white transform hover:scale-110 transition-all duration-300"
               size="icon"
             >
-              <MessageSquare className="h-7 w-7 text-white" />
+              <MessageSquare className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
               {/* Notification dot */}
-              <span className="absolute top-0 right-0 w-4 h-4 bg-red-500 rounded-full border-2 border-white animate-bounce"></span>
+              <span className="absolute top-0 right-0 w-3 h-3 sm:w-4 sm:h-4 bg-red-500 rounded-full border-2 border-white animate-bounce"></span>
             </Button>
           </div>
-          
-          {/* Floating label */}
-          <div className="absolute -left-48 top-1/2 -translate-y-1/2 bg-white px-4 py-2 rounded-lg shadow-lg border border-blue-200 animate-fade-in">
+
+          {/* Floating label - hidden on mobile */}
+          <div className="hidden sm:block absolute -left-48 top-1/2 -translate-y-1/2 bg-white px-4 py-2 rounded-lg shadow-lg border border-blue-200 animate-fade-in">
             <p className="text-sm font-medium text-gray-800">Chat with us!</p>
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-l-8 border-l-white transform translate-x-1"></div>
           </div>
@@ -340,35 +340,35 @@ const Chatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 w-[420px] max-h-[650px] shadow-2xl z-50 flex flex-col border-2 border-blue-200 overflow-hidden rounded-2xl">
+        <Card className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 sm:w-[420px] sm:max-h-[650px] max-h-[85vh] shadow-2xl z-50 flex flex-col border-2 border-blue-200 overflow-hidden rounded-2xl">
           {/* Header with gradient and pattern */}
-          <CardHeader className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white p-5 border-b border-blue-400 relative overflow-hidden">
+          <CardHeader className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white p-4 sm:p-5 border-b border-blue-400 relative overflow-hidden">
             {/* Background pattern */}
             <div className="absolute inset-0 opacity-10">
               <div className="absolute top-0 left-0 w-20 h-20 bg-white rounded-full -translate-x-10 -translate-y-10"></div>
               <div className="absolute bottom-0 right-0 w-16 h-16 bg-white rounded-full translate-x-8 translate-y-8"></div>
             </div>
-            
+
             <div className="flex items-center justify-between relative z-10">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <div className="relative">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/30">
-                    <Bot className="h-7 w-7" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/30">
+                    <Bot className="h-5 w-5 sm:h-7 sm:w-7" />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
+                  <div className="absolute -bottom-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
                 </div>
                 <div>
-                  <CardTitle className="text-lg font-bold">INPSE Assistant</CardTitle>
+                  <CardTitle className="text-base sm:text-lg font-bold">INPSE Assistant</CardTitle>
                   <p className="text-xs text-blue-100 flex items-center gap-1 mt-1">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                     Online • Here to help 24/7
                   </p>
                 </div>
               </div>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={() => setIsOpen(false)} 
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsOpen(false)}
                 className="text-white hover:bg-white/20 transition-all hover:rotate-90 duration-300"
               >
                 <X className="h-5 w-5" />
@@ -377,38 +377,38 @@ const Chatbot = () => {
           </CardHeader>
 
           {/* Messages area with subtle pattern */}
-          <CardContent className="flex-1 overflow-y-auto p-5 space-y-5 min-h-[380px] max-h-[420px] bg-gradient-to-b from-blue-50/50 via-white to-indigo-50/30">
+          <CardContent className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 sm:space-y-5 min-h-[300px] sm:min-h-[380px] max-h-[calc(85vh-200px)] sm:max-h-[420px] bg-gradient-to-b from-blue-50/50 via-white to-indigo-50/30">
             {messages.map((message, index) => (
               <div
                 key={message.id}
                 className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className={`flex items-end gap-3 max-w-[90%] ${message.type === 'user' ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-end gap-2 sm:gap-3 max-w-[90%] ${message.type === 'user' ? 'flex-row-reverse' : ''}`}>
                   {/* Avatar with glow effect */}
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ${
-                    message.type === 'user' 
-                      ? 'bg-gradient-to-br from-blue-600 to-blue-800 text-white ring-2 ring-blue-300' 
+                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ${
+                    message.type === 'user'
+                      ? 'bg-gradient-to-br from-blue-600 to-blue-800 text-white ring-2 ring-blue-300'
                       : 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white ring-2 ring-indigo-300'
                   }`}>
-                    {message.type === 'bot' ? <Bot className="h-5 w-5" /> : <User className="h-5 w-5" />}
+                    {message.type === 'bot' ? <Bot className="h-4 w-4 sm:h-5 sm:w-5" /> : <User className="h-4 w-4 sm:h-5 sm:w-5" />}
                   </div>
-                  
+
                   {/* Message bubble with enhanced styling */}
                   <div
-                    className={`rounded-2xl p-4 shadow-lg ${
+                    className={`rounded-2xl p-3 sm:p-4 shadow-lg ${
                       message.type === 'user'
                         ? 'bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-br-md shadow-blue-200'
                         : 'bg-white text-gray-900 border-2 border-gray-100 rounded-bl-md shadow-gray-200'
                     }`}
                   >
-                    <p className="text-sm leading-relaxed font-medium">{message.content}</p>
-                    <div className={`flex items-center gap-2 mt-3 ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}>
-                      <p className={`text-xs ${message.type === 'user' ? 'text-blue-100' : 'text-gray-400'}`}>
+                    <p className="text-xs sm:text-sm leading-relaxed font-medium">{message.content}</p>
+                    <div className={`flex items-center gap-2 mt-2 sm:mt-3 ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      <p className={`text-[10px] sm:text-xs ${message.type === 'user' ? 'text-blue-100' : 'text-gray-400'}`}>
                         {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </p>
                       {message.type === 'user' && (
-                        <span className="text-xs text-blue-100">✓</span>
+                        <span className="text-[10px] sm:text-xs text-blue-100">✓</span>
                       )}
                     </div>
                   </div>
@@ -419,15 +419,15 @@ const Chatbot = () => {
             {/* Typing indicator with enhanced design */}
             {isTyping && (
               <div className="flex justify-start animate-fade-in">
-                <div className="flex items-end gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg ring-2 ring-indigo-300">
-                    <Bot className="h-5 w-5" />
+                <div className="flex items-end gap-2 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-lg ring-2 ring-indigo-300">
+                    <Bot className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <div className="bg-white border-2 border-gray-100 rounded-2xl rounded-bl-md p-4 shadow-lg shadow-gray-200">
+                  <div className="bg-white border-2 border-gray-100 rounded-2xl rounded-bl-md p-3 sm:p-4 shadow-lg shadow-gray-200">
                     <div className="flex gap-2">
-                      <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce"></div>
-                      <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce delay-100"></div>
-                      <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce delay-200"></div>
+                      <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce"></div>
+                      <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce delay-100"></div>
+                      <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-bounce delay-200"></div>
                     </div>
                   </div>
                 </div>
@@ -437,53 +437,53 @@ const Chatbot = () => {
           </CardContent>
 
           {/* Input area with enhanced design */}
-          <div className="p-5 bg-gradient-to-b from-white to-gray-50 border-t-2 border-gray-100 space-y-4">
-            <div className="flex gap-3">
+          <div className="p-4 sm:p-5 bg-gradient-to-b from-white to-gray-50 border-t-2 border-gray-100 space-y-3 sm:space-y-4">
+            <div className="flex gap-2 sm:gap-3">
               <div className="relative flex-1">
                 <Input
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ask about admissions, fees, curriculum..."
-                  className="w-full pr-4 border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 rounded-xl bg-white shadow-sm transition-all"
+                  placeholder="Ask about admissions, fees..."
+                  className="w-full pr-4 border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 rounded-xl bg-white shadow-sm transition-all text-sm"
                 />
               </div>
-              <Button 
-                onClick={handleSend} 
-                size="icon" 
-                className="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-200 transform hover:scale-105 transition-all duration-300"
+              <Button
+                onClick={handleSend}
+                size="icon"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-200 transform hover:scale-105 transition-all duration-300"
               >
-                <Send className="h-5 w-5" />
+                <Send className="h-4 w-4 sm:h-5 sm:w-5" />
               </Button>
             </div>
-            
+
             {/* Enhanced quick action buttons */}
             <div className="flex gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
+                className="flex-1 text-[10px] sm:text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
                 onClick={() => setInputValue('What are the admission requirements?')}
               >
-                <BookOpen className="h-3 w-3 mr-1" />
+                <BookOpen className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1" />
                 Admissions
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
+                className="flex-1 text-[10px] sm:text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
                 onClick={() => setInputValue('What are the school fees?')}
               >
-                <Banknote className="h-3 w-3 mr-1" />
+                <Banknote className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1" />
                 Fees
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
+                className="flex-1 text-[10px] sm:text-xs border-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-lg transition-all hover:shadow-md"
                 onClick={scheduleCallback}
               >
-                <Phone className="h-3 w-3 mr-1" />
+                <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1" />
                 Call
               </Button>
             </div>

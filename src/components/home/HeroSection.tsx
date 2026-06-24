@@ -91,7 +91,7 @@ const HeroSection = () => {
               transition={{ delay: 0.1 }}
             >
               <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
-              <span className="text-xs tracking-[0.2em] uppercase text-amber-200">Est. 2004</span>
+              <span className="text-xs tracking-[0.2em] uppercase text-amber-200">Est. 1985</span>
             </motion.div>
             
             <motion.h1
