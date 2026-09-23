@@ -58,7 +58,6 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <Phone className="h-5 w-5 mt-0.5 flex-shrink-0" />
                 <div className="flex flex-col gap-1">
-                  <a href="tel:+2348161690483" className="hover:underline">+234 8161 690 483</a>
                   <a href="tel:+2348033606855" className="hover:underline">+234 8033 606 855</a>
                 </div>
               </li>
@@ -71,7 +70,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <Clock className="h-5 w-5 flex-shrink-0" />
-                <span>Mon – Fri: 8:00 AM – 4:00 PM</span>
+                <span>Mon – Fri: 7:00 AM – 4:00 PM</span>
               </li>
             </ul>
           </div>
