@@ -1,46 +1,47 @@
 import { motion } from "framer-motion";
 import { BookOpen, Calculator, Globe, Music, Palette, Monitor, Leaf, Languages } from "lucide-react";
+import curriculumBg from "@/assets/classroom reading.jpg";
 
 const subjects = [
   {
     icon: BookOpen,
     title: "English Language",
-    description: "Reading, writing, phonics, and communication skills that build a strong language foundation.",
+    description: "Strong reading, writing, and speaking skills help children express themselves clearly and confidently.",
   },
   {
     icon: Calculator,
     title: "Mathematics",
-    description: "Number work, problem solving, and logical reasoning from foundational to advanced levels.",
+    description: "We build number sense, problem-solving, and logical thinking through practical examples and everyday situations.",
   },
   {
     icon: Globe,
     title: "Social Studies",
-    description: "Understanding our community, environment, civic values, and Nigerian heritage.",
+    description: "Children learn about their community, Nigerian history, and the world around them.",
   },
   {
     icon: Leaf,
     title: "Basic Science",
-    description: "Hands-on exploration of nature, the human body, and the world around us.",
+    description: "Simple experiments and observations help children understand how the world works.",
   },
   {
     icon: Monitor,
     title: "Computer Studies",
-    description: "Digital literacy, typing, and introductory computing in our fully equipped computer lab.",
+    description: "Pupils learn typing, digital safety, and basic computer skills in our ICT lab.",
   },
   {
     icon: Languages,
     title: "French Language",
-    description: "Early exposure to French to develop multilingual ability and global awareness.",
+    description: "Early French lessons introduce children to a second language and open doors to new cultures.",
   },
   {
     icon: Music,
     title: "Music & Arts",
-    description: "Vocal training, rhythm, and performance that nurture creativity and self-expression.",
+    description: "Singing, rhythm, and performance help children build confidence and creativity.",
   },
   {
     icon: Palette,
     title: "Creative Arts",
-    description: "Drawing, painting, and creative projects that develop fine motor skills and imagination.",
+    description: "Drawing, painting, and craft activities develop imagination and fine motor skills.",
   },
 ];
 
@@ -55,8 +56,13 @@ const CurriculumSection = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 md:py-28 overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${curriculumBg})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/75 via-slate-950/85 to-slate-950/75" />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -65,13 +71,13 @@ const CurriculumSection = () => {
           transition={{ duration: 0.7 }}
         >
           <span className="inline-block mb-4 px-5 py-2 text-sm font-semibold tracking-wider uppercase text-amber-600 bg-amber-50 rounded-full border border-amber-200">
-            Academic Program
+            What We Teach
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-            Comprehensive <span className="text-amber-600">Curriculum</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            Learning That Prepares Children for <span className="text-amber-400">Life</span>
           </h2>
-          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            A balanced educational program designed to develop every child academically, creatively, and socially
+          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            From English and maths to music, French, and computer skills, our programme gives every child the tools to succeed.
           </p>
         </motion.div>
 

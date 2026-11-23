@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Award, Users, Shield } from "lucide-react";
-import school1 from "@/assets/school building image.jpg";
-import school2 from "@/assets/nurserysection.jpg";
+import school1 from "@/assets/stem lab image.jpg";
+import school2 from "@/assets/nusery section view.jpg";
 import libraryImg from "@/assets/student using the library.jpg";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -154,7 +154,7 @@ const HeroSection = () => {
               <div className="text-center">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Users className="h-5 w-5 text-amber-400" />
-                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">500+</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">400+</p>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Students Enrolled</p>
               </div>

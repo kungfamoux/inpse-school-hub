@@ -3,21 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Users, GraduationCap, CalendarDays, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import involvedBg from "@/assets/assembly.jpg";
 
 const items = [
   {
     icon: Users,
     title: "Parent Seminars",
     description:
-      "Regular educational seminars designed to help parents support their children's learning journey effectively.",
+      "We hold sessions on topics like supporting homework, child development, and digital safety. Dates are shared in the newsletter.",
     cta: "Register Interest",
     link: "/contact",
   },
   {
     icon: GraduationCap,
-    title: "Training Programs",
+    title: "Parent Workshops",
     description:
-      "Specialized sessions on child development, digital literacy, and effective parenting strategies.",
+      "Practical workshops help parents learn how to guide their children at home, from reading together to managing screen time.",
     cta: "Learn More",
     link: "/contact",
   },
@@ -25,7 +26,7 @@ const items = [
     icon: CalendarDays,
     title: "PTA Meetings",
     description:
-      "Monthly Parent-Teacher Association meetings to keep you informed and engaged in your child's progress.",
+      "We meet regularly to discuss school progress, answer questions, and hear your ideas.",
     cta: "View Schedule",
     link: "/news",
   },
@@ -42,8 +43,13 @@ const GetInvolvedSection = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 md:py-28 overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${involvedBg})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/80 to-slate-950/85" />
+      <div className="container relative z-10 mx-auto px-4">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -52,13 +58,13 @@ const GetInvolvedSection = () => {
           transition={{ duration: 0.7 }}
         >
           <span className="inline-block mb-4 px-5 py-2 text-sm font-semibold tracking-wider uppercase text-amber-600 bg-amber-50 rounded-full border border-amber-200">
-            Community Engagement
+            Parents & Community
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-            Join Our <span className="text-amber-600">Community</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            You Are Part of Your Child's <span className="text-amber-400">Education</span>
           </h2>
-          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Partnership between school and home is at the heart of the INPSE experience
+          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            At INPSE, parents and teachers are partners. Here is how you can stay involved in your child's learning.
           </p>
         </motion.div>
 

@@ -2,34 +2,35 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Award, Heart, TrendingUp, Trophy, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import valuesBg from "@/assets/outdoor image of the school.jpg";
 
 const ValuesSection = () => {
   const values = [
     {
       icon: <Heart className="h-6 w-6" />,
-      title: "Core Values",
-      description: "We instill integrity, discipline, and excellence in every student, building character that lasts a lifetime.",
+      title: "Character First",
+      description: "We teach honesty, respect, and discipline every day, so good habits become part of who our pupils are.",
       color: "from-amber-500 to-amber-600",
       link: "/about",
     },
     {
       icon: <TrendingUp className="h-6 w-6" />,
-      title: "Parent Trust",
-      description: "Our reputation for excellence and commitment to each child's individual growth has earned parents' confidence.",
+      title: "Parents Stay Close",
+      description: "We keep families informed with regular updates, open communication, and a warm welcome at every event.",
       color: "from-slate-600 to-slate-700",
       link: "/about",
     },
     {
       icon: <Trophy className="h-6 w-6" />,
-      title: "Academic Excellence",
-      description: "Consistent top performance in national competitions and assessments, including MAN Olympiad achievements.",
+      title: "Results That Count",
+      description: "Our pupils do well in exams and competitions, including the Mathematics Association of Nigeria Olympiad.",
       color: "from-amber-500 to-amber-600",
       link: "/news",
     },
     {
       icon: <Award className="h-6 w-6" />,
-      title: "Proven Results",
-      description: "Two decades of producing outstanding students who excel academically and demonstrate strong character.",
+      title: "A Long Record of Success",
+      description: "Since 1985, INPSE graduates have gone on to thrive in secondary school and beyond.",
       color: "from-slate-600 to-slate-700",
       link: "/about",
     },
@@ -46,8 +47,13 @@ const ValuesSection = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 md:py-28 overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${valuesBg})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-slate-950/75 to-slate-950/85" />
+      <div className="container relative z-10 mx-auto px-4">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -56,13 +62,13 @@ const ValuesSection = () => {
           transition={{ duration: 0.7 }}
         >
           <span className="inline-block mb-4 px-5 py-2 text-sm font-semibold tracking-wider uppercase text-amber-600 bg-amber-50 rounded-full border border-amber-200">
-            Our Distinction
+            Why Parents Choose Us
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-            Excellence in <span className="text-amber-600">Every Aspect</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            A School Built on <span className="text-amber-400">Trust and Tradition</span>
           </h2>
-          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Discover the pillars that make INPSE the premier choice for your child's educational journey
+          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            For over four decades, INPSE has helped children grow into confident, capable young people. Here is what parents notice first.
           </p>
         </motion.div>
 
@@ -87,7 +93,7 @@ const ValuesSection = () => {
                     to={value.link}
                     className="inline-flex items-center text-amber-600 font-semibold group-hover:translate-x-1 transition-transform duration-300 text-sm"
                   >
-                    Discover More
+                    Learn More
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </CardContent>

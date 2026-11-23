@@ -1,30 +1,31 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Search, Heart, Share2, Star, Smile, BookOpen, Music, Calendar, Home, Award, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  Search,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ImageOff,
+  LayoutGrid,
+  BookOpen,
+  Home,
+  Users,
+  Maximize2,
+  type LucideIcon,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUserBehavior } from "@/hooks/useUserBehavior";
 
-import classroomReading from "@/assets/classroom reading.jpg";
-import computerLab from "@/assets/computer lab.jpg";
-import kids from "@/assets/kids.jpg";
-import libraryImage from "@/assets/library image.jpg";
 import nurserySchool from "@/assets/nursery school.jpg";
-import nurserySectionImage from "@/assets/nursery section image.jpg";
-import nurserySectionView from "@/assets/nusery section view.jpg";
-import primarySectionImage from "@/assets/primary section image.jpg";
-import schoolBuilding from "@/assets/school building image.jpg";
-import studentReading from "@/assets/student reading.jpg";
-import studentComputerLab from "@/assets/student using the computer lab.jpg";
-import studentLibrary from "@/assets/student using the library.jpg";
+import nurseryBuilding from "@/assets/nusery section view.jpg";
+import stemLab from "@/assets/stem lab image.jpg";
 import studentWithBook from "@/assets/student with book.jpg";
-import studentsLibrary from "@/assets/students in the library.jpg";
-import teacherClassroom from "@/assets/teacher in the classroom.jpg";
-import mrsOgbonna from "@/assets/Mrs Ogbonna.jpg";
-import mrsOkoilBridget from "@/assets/Mrs Okoil Bridget.jpg";
-import mrsOtubelu from "@/assets/Mrs Otubelu J.jpg";
+import outdoorSchool from "@/assets/outdoor image of the school.jpg";
+import assembly from "@/assets/assembly.jpg";
+import primary4Yellow from "@/assets/primary 4 yellow.jpg";
+import drawingsWall from "@/assets/drwings in the school wall.jpg";
 
 type GalleryItem = {
   id: number;
@@ -32,226 +33,314 @@ type GalleryItem = {
   title: string;
   description: string;
   category: string;
+  featured?: boolean;
 };
 
-const allItems: GalleryItem[] = [
-  { id: 1,  src: teacherClassroom,    title: "Classroom Learning",          description: "This photo captures a lively classroom moment where a teacher is guiding pupils through an interactive lesson, with students fully attentive and actively participating in the learning process.",               category: "academics" },
-  { id: 2,  src: classroomReading,    title: "Reading Session",             description: "Students are seen deeply focused during a guided reading session, building comprehension, confidence, and communication skills in a calm and supportive classroom setting.",                    category: "academics" },
-  { id: 3,  src: studentReading,      title: "Independent Reading",         description: "A student is pictured concentrating on personal reading time, showing the school’s strong culture of literacy, curiosity, and independent academic growth.",                                         category: "academics" },
-  { id: 4,  src: studentWithBook,     title: "Book Time",                   description: "This image highlights a joyful classroom literacy moment where a learner is engaged with a book, reinforcing creativity, vocabulary development, and a lifelong love of reading.",                           category: "academics" },
-  { id: 5,  src: computerLab,         title: "Computer Laboratory",         description: "A clear view of our modern ICT lab, equipped to provide students with practical digital exposure, foundational computer knowledge, and confidence using technology in education.",                           category: "academics" },
-  { id: 6,  src: studentComputerLab,  title: "ICT in Action",               description: "Students are actively working in the computer lab environment, applying digital skills through hands-on learning activities that prepare them for a technology-driven world.",                                       category: "academics" },
-  { id: 7,  src: studentLibrary,      title: "Library Research",            description: "A focused library scene showing students using books and resources for research and quiet study, reflecting academic discipline and a strong reading culture at INPSE.",                                            category: "academics" },
-  { id: 8,  src: studentsLibrary,     title: "Library Group Study",         description: "This photo presents a collaborative learning moment where students study together in the library, exchanging ideas and supporting one another in a structured environment.",                                              category: "academics" },
-  { id: 9,  src: libraryImage,        title: "School Library",              description: "The school library is shown as a warm and resource-rich space designed to encourage exploration, independent learning, and regular reading habits across all class levels.",                                                       category: "campus" },
-  { id: 10, src: schoolBuilding,      title: "School Building",             description: "A broad view of the main INPSE school building, representing a safe, organized, and welcoming campus environment where students learn, grow, and thrive every day.",                                                                   category: "campus" },
-  { id: 11, src: nurserySchool,       title: "Nursery School",              description: "This image showcases the nursery section atmosphere, carefully arranged to be bright, child-friendly, and development-focused for early learners beginning their educational journey.",                                                           category: "campus" },
-  { id: 12, src: nurserySectionImage, title: "Nursery Section",             description: "Inside the nursery area, the classroom setup reflects comfort, creativity, and age-appropriate learning support that helps young children develop socially and academically.",                                                         category: "campus" },
-  { id: 13, src: nurserySectionView,  title: "Nursery Section View",        description: "A wider campus perspective of the nursery facilities, showing well-organized learning spaces that support early childhood development, safety, and active participation.",                                                                     category: "campus" },
-  { id: 14, src: primarySectionImage, title: "Primary Section",             description: "The primary section is presented as a structured and engaging environment where pupils build core competencies in literacy, numeracy, science, and character formation.",                                                                             category: "campus" },
-  { id: 15, src: kids,                title: "School Activities",           description: "Students are captured enjoying supervised school activities, reflecting a balanced educational experience that combines academics with social interaction, confidence-building, and fun.",                                                            category: "activities" },
+const galleryItems: GalleryItem[] = [
+  {
+    id: 1,
+    src: nurserySchool,
+    title: "Nursery Student Reading",
+    description: "A young learner from our Nursery section is pictured engrossed in a book, showing the early love of reading we nurture from the very first years.",
+    category: "academics",
+  },
+  {
+    id: 2,
+    src: nurseryBuilding,
+    title: "Nursery Building",
+    description: "A view of our Nursery building, designed to be warm, safe, and stimulating for our youngest pupils as they begin their educational journey.",
+    category: "campus",
+  },
+  {
+    id: 3,
+    src: stemLab,
+    title: "STEM & Robotics Lab",
+    description: "Our newly built STEM/Robotics laboratory, equipped with modern tools and resources to inspire innovation, critical thinking, and hands-on learning.",
+    category: "academics",
+  },
+  {
+    id: 4,
+    src: studentWithBook,
+    title: "Library & Reading",
+    description: "Students using the library, surrounded by books and learning resources that support research, imagination, and a lifelong passion for reading.",
+    category: "academics",
+  },
+  {
+    id: 5,
+    src: outdoorSchool,
+    title: "Outdoor View & Inspiration",
+    description: "An outdoor view of our school building featuring inspirational wall murals: “Your future is created by what you do today, not tomorrow” and “Reading will take you everywhere!”",
+    category: "campus",
+    featured: true,
+  },
+  {
+    id: 6,
+    src: assembly,
+    title: "Morning Assembly",
+    description: "Morning assembly filled with energy! Students gathered in the courtyard clapping along as their teacher leads the morning routine, building community and discipline.",
+    category: "activities",
+  },
+  {
+    id: 7,
+    src: primary4Yellow,
+    title: "Primary 4 Class",
+    description: "Building a strong foundation for the future, one lesson at a time.",
+    category: "academics",
+  },
+  {
+    id: 8,
+    src: drawingsWall,
+    title: "Drawings on the School Wall",
+    description: "Creative artwork displayed on the school walls, adding color, inspiration, and a sense of pride to our campus environment.",
+    category: "campus",
+  },
 ];
 
-const PAGE_SIZE = 8;
-
-const categories = [
-  { id: "all", name: "All Photos", icon: <Star className="w-4 h-4" /> },
-  { id: "events", name: "Events", icon: <Calendar className="w-4 h-4" /> },
-  { id: "academics", name: "Academics", icon: <BookOpen className="w-4 h-4" /> },
-  { id: "activities", name: "Activities", icon: <Smile className="w-4 h-4" /> },
-  { id: "arts", name: "Arts & Music", icon: <Music className="w-4 h-4" /> },
-  { id: "campus", name: "Campus", icon: <Home className="w-4 h-4" /> },
-  { id: "achievements", name: "Achievements", icon: <Award className="w-4 h-4" /> },
+const categories: { id: string; label: string; icon: LucideIcon }[] = [
+  { id: "all", label: "All Photos", icon: LayoutGrid },
+  { id: "academics", label: "Academics", icon: BookOpen },
+  { id: "campus", label: "Campus", icon: Home },
+  { id: "activities", label: "Activities", icon: Users },
 ];
+
+const categoryLabel = (id: string) =>
+  categories.find((c) => c.id === id)?.label ?? id;
 
 const Gallery = () => {
+  const { trackEvent } = useUserBehavior();
   const [activeCategory, setActiveCategory] = useState("all");
   const [query, setQuery] = useState("");
-  const [likedItems, setLikedItems] = useState<Record<number, boolean>>(() => {
-    try { return JSON.parse(localStorage.getItem("gallery-likes") || "{}"); }
-    catch { return {}; }
-  });
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const [page, setPage] = useState(1);
-
-  const persistLikes = (next: Record<number, boolean>) => {
-    setLikedItems(next);
-    try { localStorage.setItem("gallery-likes", JSON.stringify(next)); } catch {}
-  };
-
-  const toggleLike = (id: number) => {
-    persistLikes({ ...likedItems, [id]: !likedItems[id] });
-  };
-
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase();
-    return allItems.filter((item) => {
-      const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-      const matchesQuery = !q || item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
-  }, [activeCategory, query]);
-
-  const visible = filtered.slice(0, page * PAGE_SIZE);
-  const hasMore = visible.length < filtered.length;
-
-  const lightboxItem = lightbox !== null ? filtered.find((i) => i.id === lightbox) ?? null : null;
-  const lightboxIndex = lightboxItem ? filtered.indexOf(lightboxItem) : -1;
-
-  const openLightbox = (id: number) => setLightbox(id);
-  const closeLightbox = () => setLightbox(null);
-  const prevLightbox = () => {
-    if (lightboxIndex > 0) setLightbox(filtered[lightboxIndex - 1].id);
-  };
-  const nextLightbox = () => {
-    if (lightboxIndex < filtered.length - 1) setLightbox(filtered[lightboxIndex + 1].id);
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: (i % PAGE_SIZE) * 0.07, duration: 0.4 } }),
-  };
-
-  const { trackEvent } = useUserBehavior();
+  const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     trackEvent('/gallery', 'page_view');
   }, [trackEvent]);
 
+  const filteredItems = galleryItems.filter((item) => {
+    const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+    const matchesQuery =
+      item.title.toLowerCase().includes(query.toLowerCase()) ||
+      item.description.toLowerCase().includes(query.toLowerCase());
+    return matchesCategory && matchesQuery;
+  });
+
+  const openLightbox = (item: GalleryItem) => {
+    const index = filteredItems.findIndex((i) => i.id === item.id);
+    setCurrentIndex(index === -1 ? 0 : index);
+    setSelected(item);
+  };
+
+  const navigate = (direction: "prev" | "next") => {
+    if (filteredItems.length === 0) return;
+    const newIndex =
+      direction === "prev"
+        ? (currentIndex - 1 + filteredItems.length) % filteredItems.length
+        : (currentIndex + 1) % filteredItems.length;
+    setCurrentIndex(newIndex);
+    setSelected(filteredItems[newIndex]);
+  };
+
+  // Keyboard navigation inside the lightbox
+  useEffect(() => {
+    if (!selected) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") navigate("prev");
+      if (e.key === "ArrowRight") navigate("next");
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  });
+
+  const clearFilters = () => {
+    setActiveCategory("all");
+    setQuery("");
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-grow">
-        {/* Hero — consistent blue gradient matching rest of site */}
-        <section className="py-16 md:py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white overflow-hidden">
-          <div className="container mx-auto px-4 text-center">
-            <motion.h1
-              className="text-4xl md:text-5xl font-bold mb-4"
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              Photo Gallery
-            </motion.h1>
-            <motion.p
-              className="text-xl text-blue-100 max-w-3xl mx-auto mb-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-            >
-              A window into school life at INPSE — academics, arts, events, and everything in between.
-            </motion.p>
-            {/* Search */}
+        {/* Hero */}
+        <section className="relative py-24 md:py-32 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${outdoorSchool})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950/80" />
+          <div className="relative container mx-auto px-4 text-center">
             <motion.div
-              className="max-w-xl mx-auto relative"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.5 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
             >
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-                placeholder="Search photos…"
-                aria-label="Search gallery"
-                className="w-full px-6 py-4 rounded-full bg-white/20 backdrop-blur-sm text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-white/50 pr-14 text-base border border-white/30"
-              />
-              <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-white/80" size={20} aria-hidden="true" />
+              <span className="inline-block mb-5 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase text-amber-300 bg-amber-400/10 border border-amber-300/30 rounded-full backdrop-blur-sm">
+                Gallery
+              </span>
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-5 leading-tight">
+                Life at <span className="text-amber-400">INPSE</span>
+              </h1>
+              <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                Moments from our classrooms, library, STEM lab, and campus — a glimpse of the
+                community we are building together.
+              </p>
+              <div className="mt-8 flex items-center justify-center gap-8 text-sm text-slate-300">
+                <span className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  {galleryItems.length} Photos
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Nursery – Primary 6
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  Est. 1985
+                </span>
+              </div>
             </motion.div>
           </div>
         </section>
 
-        <section className="py-12">
-          <div className="container mx-auto px-4">
-            {/* Category Filter */}
-            <div className="flex flex-wrap justify-center gap-3 mb-10">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => { setActiveCategory(cat.id); setPage(1); }}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
-                    activeCategory === cat.id
-                      ? "bg-blue-600 text-white shadow-lg"
-                      : "bg-white text-gray-700 hover:bg-gray-100 shadow border border-gray-100"
-                  }`}
-                >
-                  {cat.icon}
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-
-            {/* Count */}
-            <p className="text-sm text-gray-500 text-center mb-6">
-              {filtered.length === 0 ? "No photos found." : `Showing ${visible.length} of ${filtered.length} photo${filtered.length !== 1 ? "s" : ""}`}
-            </p>
-
-            {/* Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              <AnimatePresence>
-                {visible.map((item, index) => (
-                  <motion.div
-                    key={item.id}
-                    className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 bg-white border border-gray-100 cursor-pointer"
-                    variants={itemVariants}
-                    initial="hidden"
-                    animate="visible"
-                    custom={index}
-                    whileHover={{ y: -4 }}
-                    onClick={() => openLightbox(item.id)}
-                  >
-                    <div className="aspect-square overflow-hidden">
-                      <img
-                        src={item.src}
-                        alt={`${item.title} — ${item.description}`}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Like button */}
+        {/* Sticky filters */}
+        <section className="sticky top-16 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200 shadow-sm">
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+              <div className="flex flex-wrap gap-2 justify-center">
+                {categories.map((cat) => {
+                  const count =
+                    cat.id === "all"
+                      ? galleryItems.length
+                      : galleryItems.filter((i) => i.category === cat.id).length;
+                  const Icon = cat.icon;
+                  const active = activeCategory === cat.id;
+                  return (
                     <button
-                      className="absolute top-3 right-3 p-2 rounded-full bg-white/90 shadow hover:bg-white transition-colors z-10"
-                      onClick={(e) => { e.stopPropagation(); toggleLike(item.id); }}
-                      aria-label={likedItems[item.id] ? "Unlike this photo" : "Like this photo"}
+                      key={cat.id}
+                      onClick={() => setActiveCategory(cat.id)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 ${
+                        active
+                          ? "bg-slate-900 text-white border-slate-900 shadow-md"
+                          : "bg-white text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-900"
+                      }`}
                     >
-                      <Heart className={`w-5 h-5 ${likedItems[item.id] ? "fill-red-500 text-red-500" : "text-gray-400"}`} />
+                      <Icon className="h-4 w-4" />
+                      {cat.label}
+                      <span
+                        className={`text-xs px-1.5 py-0.5 rounded-full ${
+                          active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                        }`}
+                      >
+                        {count}
+                      </span>
                     </button>
-
-                    {/* Card info */}
-                    <div className="p-4">
-                      <h3 className="font-bold text-gray-800 text-base mb-1">{item.title}</h3>
-                      <p className="text-sm text-gray-500 mb-3 line-clamp-4">{item.description}</p>
-                      <div className="flex items-center justify-end">
-                        <button
-                          className="p-1.5 rounded-full bg-gray-100 text-gray-500 hover:bg-blue-100 hover:text-blue-600 transition-colors"
-                          title={`Share ${item.title}`}
-                          aria-label={`Share ${item.title}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (navigator.share) { navigator.share({ title: item.title, text: item.description }); }
-                          }}
-                        >
-                          <Share2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-
-            {/* Load More */}
-            {hasMore && (
-              <div className="mt-12 text-center">
-                <Button
-                  variant="outline"
-                  className="px-8 py-4 rounded-full border-2 border-blue-500 text-blue-600 hover:bg-blue-50 font-medium text-base"
-                  onClick={() => setPage((p) => p + 1)}
-                >
-                  Load More Photos
-                </Button>
+                  );
+                })}
               </div>
+              <div className="relative w-full lg:w-80">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search photos or descriptions..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="w-full pl-11 pr-10 py-2.5 rounded-full border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
+                  aria-label="Search gallery"
+                />
+                {query && (
+                  <button
+                    onClick={() => setQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    aria-label="Clear search"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-slate-500 text-center lg:text-left">
+              Showing {filteredItems.length} of {galleryItems.length} photos
+            </p>
+          </div>
+        </section>
+
+        {/* Grid */}
+        <section className="py-14 bg-slate-50">
+          <div className="container mx-auto px-4">
+            {filteredItems.length === 0 ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-col items-center justify-center py-24 text-center"
+              >
+                <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center mb-5">
+                  <ImageOff className="h-7 w-7 text-slate-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800 mb-2">No photos found</h3>
+                <p className="text-slate-500 mb-6 max-w-sm">
+                  Try a different search term or browse another category.
+                </p>
+                <button
+                  onClick={clearFilters}
+                  className="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-700 transition-colors"
+                >
+                  Clear filters
+                </button>
+              </motion.div>
+            ) : (
+              <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <AnimatePresence mode="popLayout">
+                  {filteredItems.map((item) => (
+                    <motion.div
+                      key={item.id}
+                      layout
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.35 }}
+                      className={item.featured ? "sm:col-span-2" : ""}
+                    >
+                      <div
+                        className="group relative overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                        onClick={() => openLightbox(item)}
+                      >
+                        <div
+                          className={`relative overflow-hidden ${
+                            item.featured
+                              ? "aspect-[16/9] lg:aspect-[21/9]"
+                              : "aspect-[4/3]"
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.title}
+                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
+
+                          <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[11px] font-semibold uppercase tracking-wider">
+                            {categoryLabel(item.category)}
+                          </span>
+
+                          <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <Maximize2 className="h-4 w-4" />
+                          </div>
+
+                          <div className="absolute bottom-0 left-0 right-0 p-5">
+                            <h3 className="text-white text-lg md:text-xl font-bold leading-snug">
+                              {item.title}
+                            </h3>
+                            <p className="text-slate-200/80 text-sm mt-1.5 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             )}
           </div>
         </section>
@@ -259,48 +348,85 @@ const Gallery = () => {
       <Footer />
 
       {/* Lightbox */}
-      <Dialog open={lightbox !== null} onOpenChange={(open) => { if (!open) closeLightbox(); }}>
-        <DialogContent className="max-w-4xl w-full p-0 bg-black border-none overflow-hidden max-h-[90vh]" aria-describedby={undefined}>
-          <DialogTitle className="sr-only">{lightboxItem?.title ?? "Photo"}</DialogTitle>
-          {lightboxItem && (
-            <div className="relative flex flex-col h-full">
-              <img
-                src={lightboxItem.src}
-                alt={lightboxItem.title}
-                className="w-full max-h-[60vh] md:max-h-[75vh] object-contain"
-              />
-              {/* Close */}
-              <button
-                onClick={closeLightbox}
-                className="absolute top-3 right-3 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
-                aria-label="Close lightbox"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              {/* Prev / Next */}
-              {lightboxIndex > 0 && (
-                <button
-                  onClick={prevLightbox}
-                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 p-2 md:p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
-                  aria-label="Previous photo"
-                >
-                  <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-                </button>
-              )}
-              {lightboxIndex < filtered.length - 1 && (
-                <button
-                  onClick={nextLightbox}
-                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 p-2 md:p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors z-20"
-                  aria-label="Next photo"
-                >
-                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-                </button>
-              )}
-              {/* Caption */}
-              <div className="p-4 md:p-5 bg-gray-900 text-white flex-shrink-0">
-                <h3 className="font-bold text-base md:text-lg mb-1">{lightboxItem.title}</h3>
-                <p className="text-gray-300 text-xs md:text-sm line-clamp-2 md:line-clamp-none">{lightboxItem.description}</p>
+      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="max-w-5xl p-0 overflow-hidden bg-slate-950 border-none rounded-2xl">
+          <DialogTitle className="sr-only">{selected?.title}</DialogTitle>
+          {selected && (
+            <div className="relative">
+              {/* Top bar */}
+              <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between p-4 bg-gradient-to-b from-black/70 to-transparent">
+                <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-white text-xs font-semibold uppercase tracking-wider">
+                  {categoryLabel(selected.category)}
+                </span>
+                <span className="text-white/80 text-sm font-medium">
+                  {currentIndex + 1} / {filteredItems.length}
+                </span>
               </div>
+
+              <button
+                onClick={() => setSelected(null)}
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur border border-white/20 text-white flex items-center justify-center hover:bg-black/70 transition-colors"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              {filteredItems.length > 1 && (
+                <>
+                  <button
+                    onClick={() => navigate("prev")}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 backdrop-blur border border-white/20 text-white flex items-center justify-center hover:bg-black/70 transition-colors"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+                  <button
+                    onClick={() => navigate("next")}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 backdrop-blur border border-white/20 text-white flex items-center justify-center hover:bg-black/70 transition-colors"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                </>
+              )}
+
+              <div className="bg-black">
+                <img
+                  src={selected.src}
+                  alt={selected.title}
+                  className="w-full max-h-[62vh] object-contain"
+                />
+              </div>
+
+              <div className="p-6 bg-slate-950">
+                <h3 className="text-xl font-bold text-white mb-2">{selected.title}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{selected.description}</p>
+              </div>
+
+              {/* Thumbnails */}
+              {filteredItems.length > 1 && (
+                <div className="flex gap-2 overflow-x-auto p-4 bg-slate-900 border-t border-white/10">
+                  {filteredItems.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => openLightbox(item)}
+                      className={`flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                        item.id === selected.id
+                          ? "border-amber-400 opacity-100"
+                          : "border-transparent opacity-50 hover:opacity-100"
+                      }`}
+                      aria-label={`View ${item.title}`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </DialogContent>
