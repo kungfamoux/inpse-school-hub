@@ -1,73 +1,44 @@
-# Welcome to your Lovable project
+# INPSE School Reimagined
 
-## Project info
+"I want us to work on the design and make all the pages use the same color theme and other stuff, and also we can add 3D design."
 
-**URL**: https://lovable.dev/projects/4e2bd2f3-2bbb-4b2d-9b70-f7a396f92d93
+Rebuild this existing school website from its public GitHub repo, keeping all its content, pages and photos, with a new unified design: https://github.com/kungfamoux/inpse-school-hub (clone it; it's a Vite + React + Tailwind + shadcn/ui site for International Nursery and Primary School Enugu, INPSE). Use the repo's real photos and staff pictures from src/assets, and its content from src/data/schoolInfo.ts and the pages.
 
-## How can I edit this code?
+## Locked (the user chose these)
+- Pages stay the same: Home (hero, values, curriculum, get involved), About Us, Newsletter, Gallery, Contact Us (with the EmailJS contact form exactly as it works now), plus 404.
+- One colour theme for every page, taken from the school logo: navy as primary, sky blue as secondary, white, plus one warm accent for buttons/highlights. The user picked "Logo navy + sky blue" over keeping the current slate + gold. All colours defined once as theme tokens; no hard-coded colour classes in pages.
+- 3D level: "3D hero + tilt cards" (chosen over "subtle depth only" and "3D on every page"): a 3D hero scene on Home with floating school objects (books, globe, pencils, ABC blocks) in the school colours that react to the mouse, and a gentle 3D tilt on cards (values, curriculum, staff, gallery photos). Lighter fallback on phones/slow devices and for reduced-motion users, so it stays fast for parents on mobile data.
+- Same shared parts on all pages: one page-banner component, one section heading style, one card style, one button style, same entrance/hover motion on every page (Contact and Newsletter currently have none).
 
-There are several ways of editing your application.
+## Problems found in the current code to fix
+- Pages mix three looks: Home/About/Gallery use slate + amber, Contact/Newsletter use blue/indigo/grey, Navigation/Footer use the theme tokens.
+- Unused style files: About.module.css, HeroSection.module.css, CurriculumSection.module.css, App.css — drop them.
+- logo.jpg has a black square background, showing as a black box in header/footer — give it a transparent background.
+- No custom font set.
+- Unused Chatbot.tsx and EnrollmentSection — leave out.
 
-**Use Lovable**
+## Open (decide yourself)
+Fonts, the exact accent colour, 3D implementation, layout details, accessibility and contrast, responsive layouts.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/4e2bd2f3-2bbb-4b2d-9b70-f7a396f92d93) and start prompting.
+Build a real working site, not a clickable prototype. Check every page on phone, tablet and desktop for consistent colours, readable contrast and load speed.
 
-Changes made via Lovable will be committed automatically to this repo.
+This project was built with [Lovable](https://lovable.dev).
 
-**Use your preferred IDE**
+## Build with Lovable
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b37e266c-6543-4925-aea1-1c3ee0f85a25).
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-Follow these steps:
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/4e2bd2f3-2bbb-4b2d-9b70-f7a396f92d93) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)

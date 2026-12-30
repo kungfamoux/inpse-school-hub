@@ -1,0 +1,74 @@
+[
+  {
+    "key": "pencilNavy",
+    "layer": "back",
+    "width": 179,
+    "height": 251,
+    "left": 27.92,
+    "top": 1.67,
+    "size": 22.58
+  },
+  {
+    "key": "blockB",
+    "layer": "back",
+    "width": 135,
+    "height": 131,
+    "left": 10.0,
+    "top": 22.08,
+    "size": 17.08
+  },
+  {
+    "key": "pencilAccent",
+    "layer": "back",
+    "width": 176,
+    "height": 253,
+    "left": 63.08,
+    "top": 7.08,
+    "size": 22.25
+  },
+  {
+    "key": "blockA",
+    "layer": "front",
+    "width": 139,
+    "height": 131,
+    "left": 2.83,
+    "top": 46.33,
+    "size": 17.58
+  },
+  {
+    "key": "blockC",
+    "layer": "front",
+    "width": 141,
+    "height": 129,
+    "left": 79.5,
+    "top": 36.17,
+    "size": 17.83
+  },
+  {
+    "key": "books",
+    "layer": "front",
+    "width": 193,
+    "height": 158,
+    "left": 43.42,
+    "top": 77.08,
+    "size": 24.33
+  },
+  {
+    "key": "openBook",
+    "layer": "front",
+    "width": 304,
+    "height": 244,
+    "left": 3.75,
+    "top": 68.75,
+    "size": 38.33
+  },
+  {
+    "key": "globe",
+    "layer": "front",
+    "width": 192,
+    "height": 246,
+    "left": 71.08,
+    "top": 64.0,
+    "size": 24.25
+  }
+]

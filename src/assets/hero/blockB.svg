@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 131">
+  <rect x="4" y="4" width="127" height="123" rx="20" fill="#FFFDF5" stroke="#D8DEE8" stroke-width="3"/>
+  <rect x="4" y="112" width="127" height="15" rx="7" fill="#E4E9F0"/>
+  <rect x="28" y="24" width="80" height="80" rx="16" fill="#6FA8DC"/>
+  <text x="68" y="86" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" fill="#FFFDF5">B</text>
+</svg>

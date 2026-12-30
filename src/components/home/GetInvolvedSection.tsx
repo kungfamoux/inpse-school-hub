@@ -1,16 +1,19 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, CalendarDays, GraduationCap, Users } from "lucide-react";
+
+import { IconBadge } from "@/components/site/IconBadge";
+import { Photo } from "@/components/site/Photo";
+import { Reveal } from "@/components/site/Reveal";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { TiltCard } from "@/components/site/TiltCard";
 import { Button } from "@/components/ui/button";
-import { Users, GraduationCap, CalendarDays, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import involvedBg from "@/assets/assembly.jpg";
 
 const items = [
   {
     icon: Users,
-    title: "Parent Seminars",
+    title: "School Open Day",
     description:
-      "We hold sessions on topics like supporting homework, child development, and digital safety. Dates are shared in the newsletter.",
+      "An open day for parents and guardians to visit the school, see our classrooms and facilities, and meet our teachers. Dates are shared in the newsletter.",
     cta: "Register Interest",
     link: "/contact",
   },
@@ -30,81 +33,48 @@ const items = [
     cta: "View Schedule",
     link: "/news",
   },
-];
+] as const;
 
-const GetInvolvedSection = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.15 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
+export function GetInvolvedSection() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${involvedBg})` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/80 to-slate-950/85" />
-      <div className="container relative z-10 mx-auto px-4">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <span className="inline-block mb-4 px-5 py-2 text-sm font-semibold tracking-wider uppercase text-amber-600 bg-amber-50 rounded-full border border-amber-200">
-            Parents & Community
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-            You Are Part of Your Child's <span className="text-amber-400">Education</span>
-          </h2>
-          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            At INPSE, parents and teachers are partners. Here is how you can stay involved in your child's learning.
-          </p>
-        </motion.div>
+    <section className="bg-muted py-16 md:py-24">
+      <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="flex flex-col">
+          <SectionHeading
+            plate="Parents & Community"
+            title="You Are Part of Your Child's Education"
+            lead="At INPSE, parents and teachers are partners. Here is how you can stay involved in your child's learning."
+          />
+          <Reveal className="mt-8 aspect-[3/2] overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-72 lg:relative lg:flex-1">
+            <Photo
+              name="assembly"
+              alt="Pupils clapping together at morning assembly"
+              sizes="(min-width: 1024px) 560px, 92vw"
+              className="lg:absolute lg:inset-0"
+            />
+          </Reveal>
+        </div>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {items.map((card, index) => {
-            const Icon = card.icon;
-            return (
-              <motion.div key={index} variants={item} whileHover={{ y: -8 }}>
-                <Card className="border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-400 h-full">
-                  <CardContent className="pt-10 pb-10 px-8 text-center flex flex-col h-full">
-                    <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="h-8 w-8 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{card.title}</h3>
-                    <p className="text-slate-600 flex-grow mb-6 leading-relaxed">{card.description}</p>
-                    <Button 
-                      variant="outline" 
-                      asChild 
-                      className="border-amber-600 text-amber-600 hover:bg-amber-600 hover:text-white transition-colors w-full"
-                    >
-                      <Link to={card.link}>
-                        {card.cta}
-                        <ArrowRight className="ml-2 w-4 h-4" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+        <div className="grid gap-6">
+          {items.map((item, index) => (
+            <Reveal key={item.title} order={index}>
+              <TiltCard className="flex flex-col items-start gap-5 p-6 sm:flex-row md:p-7">
+                <IconBadge icon={item.icon} />
+                <div>
+                  <h3 className="text-xl">{item.title}</h3>
+                  <p className="mt-2 mb-5 text-muted-foreground">{item.description}</p>
+                  <Button variant="outline" asChild>
+                    <Link to={item.link}>
+                      {item.cta}
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default GetInvolvedSection;
+}

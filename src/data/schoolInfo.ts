@@ -1,12 +1,12 @@
 // Single source of truth for INPSE school information.
-// Used by the chatbot, Footer, and any other component that needs
-// contact details, hours, fees, or academic information — so the
-// numbers never contradict each other.
+// Pages read contact details, hours and the term calendar from here, so the
+// same fact never differs between two pages.
 
 export const SCHOOL = {
   name: "International Nursery and Primary School Enugu",
   shortName: "INPSE",
   established: 1985,
+  motto: "Honesty and Hard Work",
   address: "17 Hill View, Trans Ekulu, Enugu, Enugu State, Nigeria",
   phones: ["+234 8161 690 483", "+234 8033 606 855"],
   emails: ["i.inps@yahoo.com"],
@@ -49,7 +49,8 @@ export const SCHOOL = {
       "Bank transfer to our designated school account (details available at the office)",
       "Cash payments at the school office during working hours",
     ],
-    installments: "We offer flexible payment plans: 50% at resumption, 25% mid-term, and 25% at end of term.",
+    installments:
+      "We offer flexible payment plans: 50% at resumption, 25% mid-term, and 25% at end of term.",
     siblingDiscounts:
       "Sibling discounts: 10% off for the 2nd child, 15% off for the 3rd child, and 20% off for the 4th child and beyond.",
     financeContact:
@@ -70,7 +71,7 @@ export const SCHOOL = {
     assessments:
       "Regular Continuous Assessments (CA1 mid-term, CA2 late term) plus End-of-Term examinations. Results are shared through report cards and the Parent Portal.",
     teachers:
-      "Our teachers hold NCE, B.Ed, or higher qualifications and receive regular professional development training.",
+      "Our school management team provides dedicated leadership across the nursery and primary sections, working closely with teachers and parents to deliver quality, character-centred education.",
   },
 
   activities: [
@@ -85,20 +86,20 @@ export const SCHOOL = {
   ],
 
   calendar: {
-    term: "Third Term 2025/2026",
+    term: "Second Term 2026/2027",
     events: [
-      "Monday 27th April — Third Term Resumes",
-      "Monday 4th May — Afternoon Lessons begin",
-      "Wednesday 13th – Friday 15th May — First Continuous Assessment",
-      "Wednesday 20th May — Open Day",
-      "Thursday 28th May — PTA Executive meeting, 4:00 PM",
-      "Wednesday 3rd – Friday 5th June — Second Continuous Assessment",
-      "Tuesday 16th – Friday 19th June — Mid-Term Break",
-      "Thursday 25th June — PTA General meeting, 4:00 PM",
-      "29th June – 3rd July — Revision",
-      "Monday 6th – Friday 10th July — Third Term Examination",
-      "Thursday 16th July — Transition Ceremony",
-      "Friday 24th July — Third Term Closure",
+      { date: "Monday 27th April", event: "Third Term Resumes" },
+      { date: "Mon 4th May", event: "Afternoon Lessons begin" },
+      { date: "Wed 13th – Fri 15th May", event: "First Continuous Assessment" },
+      { date: "Wed 20th May", event: "Open Day" },
+      { date: "Thurs 28th May", event: "PTA Executive meeting 4:00pm" },
+      { date: "Wed 3rd – Fri 5th June", event: "Second Continuous Assessment" },
+      { date: "Tues 16th – Fri 19th June", event: "Mid Term Break" },
+      { date: "Thurs 25th June", event: "PTA General meeting 4:00pm" },
+      { date: "29th June – 3rd July", event: "Revision" },
+      { date: "Mon 6th July – Fri 10th July", event: "Third Term Examination" },
+      { date: "Thurs 16th July", event: "Transition Ceremony" },
+      { date: "Fri 24th July", event: "Third Term Closure" },
     ],
     note: "All public holidays are observed. Full calendar is on our Newsletter page.",
   },
@@ -118,12 +119,8 @@ export const SCHOOL = {
     "Top positions in the Mathematics Association of Nigeria (MAN) Olympiad Quiz 2024",
     "Excellence in the National Rotary Club Competition 2024",
     "Strong performance in state and national assessments",
-    "Over 20 years (since 1985) of graduating successful students",
+    "Over 40 years (since 1985) of graduating successful students",
   ],
 
   pta: "PTA meetings are held regularly — Executive meetings monthly and a General meeting once per term. The next General meeting is Thursday 25th June at 4:00 PM.",
 } as const;
-
-// Helpers for building chatbot answers
-export const formatList = (items: readonly string[]) =>
-  items.map((item) => `• ${item}`).join("\n");

@@ -1,15 +1,28 @@
-import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { Award, ChevronLeft, ChevronRight, Pause, Play, Shield, Users } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Award, Users, Shield } from "lucide-react";
-import school1 from "@/assets/stem lab image.jpg";
-import school2 from "@/assets/nusery section view.jpg";
-import libraryImg from "@/assets/student using the library.jpg";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
 
-const slides = [
+import { NamePlate } from "@/components/site/NamePlate";
+import { Photo } from "@/components/site/Photo";
+import { Button } from "@/components/ui/button";
+import type { PhotoName } from "@/lib/photos";
+import { cn } from "@/lib/utils";
+
+import { HeroVisual } from "./HeroVisual";
+
+const SLIDE_MS = 7000;
+
+const slides: Array<{
+  photo: PhotoName;
+  photoAlt: string;
+  title: string;
+  description: string;
+  buttonText: string;
+  buttonTo: "/contact" | "/about";
+}> = [
   {
-    image: school1,
+    photo: "stem-lab",
+    photoAlt: "The school's STEM and robotics laboratory",
     title: "Nurturing Excellence Since 1985",
     description:
       "Providing a world-class education that builds character, fosters creativity, and prepares students for a bright future.",
@@ -17,7 +30,8 @@ const slides = [
     buttonTo: "/contact",
   },
   {
-    image: libraryImg,
+    photo: "library-study",
+    photoAlt: "Pupils studying in the school library",
     title: "Where Every Child Thrives",
     description:
       "Our holistic approach combines academic excellence with moral development, creating well-rounded individuals ready to lead.",
@@ -25,7 +39,8 @@ const slides = [
     buttonTo: "/about",
   },
   {
-    image: school2,
+    photo: "nursery-building",
+    photoAlt: "The nursery building and its play area",
     title: "A Legacy of Educational Excellence",
     description:
       "Join a community dedicated to nurturing young minds through innovative teaching, modern facilities, and unwavering commitment.",
@@ -34,171 +49,160 @@ const slides = [
   },
 ];
 
-const HeroSection = () => {
-  const [currentImage, setCurrentImage] = useState(0);
+const stats = [
+  { icon: Award, value: "40+", label: "Years of Excellence" },
+  { icon: Users, value: "500+", label: "Pupils Enrolled" },
+  { icon: Shield, value: "100%", label: "Safe Environment" },
+];
+
+export function HeroSection() {
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  // The other two photos wait until the page has settled, so the first one arrives sooner.
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % slides.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const id = setTimeout(() => setShowAll(true), 2500);
+    return () => clearTimeout(id);
+  }, []);
 
-  const nextSlide = () => setCurrentImage((prev) => (prev + 1) % slides.length);
-  const prevSlide = () => setCurrentImage((prev) => (prev - 1 + slides.length) % slides.length);
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setCurrent((n) => (n + 1) % slides.length), SLIDE_MS);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const goTo = (index: number) => {
+    setPlaying(false);
+    setShowAll(true);
+    setCurrent((index + slides.length) % slides.length);
+  };
 
   return (
-    <section className="relative h-[600px] md:h-[700px] lg:h-[750px] overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
+    <section aria-label="Welcome to INPSE" className="overflow-hidden bg-secondary">
+      <div className="shell grid items-center gap-x-8 gap-y-2 pt-10 pb-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:pt-12 lg:pb-14">
+        <div className="animate-rise">
+          <NamePlate>Est. 1985</NamePlate>
 
-      {/* Image Slider */}
-      <div className="absolute inset-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentImage}
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${slides[currentImage].image})` }}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.7, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 1.2 }}
-          />
-        </AnimatePresence>
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/40" />
-      </div>
+          {/* All slides share one grid cell, so the page never jumps when the words change. */}
+          <div className="mt-6 grid">
+            {slides.map((slide, index) => {
+              const active = index === current;
+              const Title = active ? "h1" : "p";
+              return (
+                <div
+                  key={slide.title}
+                  className={cn("flex flex-col [grid-area:1/1]", !active && "invisible")}
+                  aria-hidden={!active}
+                >
+                  <div className={active ? "animate-rise" : undefined}>
+                    <Title className="font-display text-4xl leading-[1.08] text-balance sm:text-5xl lg:text-6xl">
+                      {slide.title}
+                    </Title>
+                    <p className="mt-5 max-w-[46ch] text-lg text-pretty lg:text-xl">
+                      {slide.description}
+                    </p>
+                  </div>
+                  <div className="mt-7 flex flex-wrap gap-4">
+                    <Button size="lg" asChild>
+                      <Link to={slide.buttonTo}>{slide.buttonText}</Link>
+                    </Button>
+                    <Button size="lg" variant="outline" asChild>
+                      <Link to="/about">Learn More</Link>
+                    </Button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 flex flex-col justify-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentImage}
-            className="text-white max-w-full md:max-w-3xl"
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -30, opacity: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-400/30 bg-amber-400/10 backdrop-blur-sm"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
+          <div className="mt-8 -ml-3 flex items-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => goTo(current - 1)}
+              aria-label="Previous slide"
             >
-              <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
-              <span className="text-xs tracking-[0.2em] uppercase text-amber-200">Est. 1985</span>
-            </motion.div>
-            
-            <motion.h1
-              className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-tight tracking-tight"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              {slides[currentImage].title}
-            </motion.h1>
-            
-            <motion.p
-              className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl lg:text-2xl text-slate-200 max-w-full md:max-w-2xl leading-relaxed font-light"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              {slides[currentImage].description}
-            </motion.p>
-            
-            <motion.div
-              className="mt-8 sm:mt-10 flex flex-col sm:flex-wrap sm:flex-row gap-4"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 text-sm sm:text-base font-semibold px-8 py-4 sm:px-10 sm:py-5 rounded-lg shadow-xl shadow-amber-500/20 w-full sm:w-auto border-2 border-amber-400/50"
-                asChild
+              <ChevronLeft />
+            </Button>
+            {slides.map((slide, index) => (
+              <button
+                key={slide.title}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={index === current}
+                className="flex h-11 cursor-pointer items-center px-1.5"
               >
-                <Link to={slides[currentImage].buttonTo}>
-                  {slides[currentImage].buttonText}
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-white/30 bg-white/5 text-white hover:bg-white/10 hover:border-white/50 text-sm sm:text-base font-semibold px-8 py-4 sm:px-10 sm:py-5 rounded-lg backdrop-blur-sm w-full sm:w-auto"
-                asChild
-              >
-                <Link to="/about">Learn More</Link>
-              </Button>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              className="mt-12 sm:mt-16 grid grid-cols-3 gap-6 sm:gap-8 max-w-2xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
+                <span
+                  className={cn(
+                    "h-3 rounded-full border-2 border-primary transition-[width]",
+                    index === current ? "w-10 bg-primary" : "w-3",
+                  )}
+                />
+              </button>
+            ))}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => goTo(current + 1)}
+              aria-label="Next slide"
             >
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Award className="h-5 w-5 text-amber-400" />
-                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">20+</p>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Years of Excellence</p>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Users className="h-5 w-5 text-amber-400" />
-                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">400+</p>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Students Enrolled</p>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Shield className="h-5 w-5 text-amber-400" />
-                  <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400">100%</p>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-300 tracking-wide">Safe Environment</p>
-              </div>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Navigation Dots */}
-        <div className="absolute bottom-8 sm:bottom-12 left-4 sm:left-6 md:left-10 lg:left-14 flex gap-3">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentImage(index)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${currentImage === index ? "bg-amber-400 w-12" : "bg-white/30 w-6 hover:bg-white/50"}`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+              <ChevronRight />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setPlaying(!playing)}
+              aria-label={playing ? "Pause slides" : "Play slides"}
+            >
+              {playing ? <Pause /> : <Play />}
+            </Button>
+          </div>
         </div>
 
-        {/* Arrow Navigation */}
-        <button
-          onClick={prevSlide}
-          className="hidden sm:flex absolute right-20 md:right-24 bottom-8 sm:bottom-12 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="hidden sm:flex absolute right-6 sm:right-8 bottom-8 sm:bottom-12 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
+        <div className="animate-rise mx-auto w-full max-w-100 [--delay:120ms] md:-mr-6 md:max-w-none lg:-mr-10">
+          <HeroVisual>
+            {slides.map((slide, index) =>
+              index === 0 || showAll ? (
+                <div
+                  key={slide.photo}
+                  className={cn(
+                    "absolute inset-0 transition-opacity duration-700",
+                    index === current ? "opacity-100" : "opacity-0",
+                  )}
+                  aria-hidden={index !== current}
+                >
+                  <Photo
+                    name={slide.photo}
+                    alt={slide.photoAlt}
+                    sizes="(min-width: 768px) 420px, 280px"
+                    priority={index === 0}
+                  />
+                </div>
+              ) : null,
+            )}
+          </HeroVisual>
+        </div>
+      </div>
+
+      <div className="bg-primary text-primary-foreground">
+        <dl className="shell grid grid-cols-3 gap-4 py-6 md:py-7">
+          {stats.map(({ icon: Icon, value, label }) => (
+            <div
+              key={label}
+              className="flex flex-col-reverse items-center gap-1 text-center md:flex-row-reverse md:justify-center md:gap-4 md:text-left"
+            >
+              <dt className="text-sm leading-snug text-primary-muted md:text-base">{label}</dt>
+              <dd className="flex items-center gap-2 font-display text-3xl md:text-4xl">
+                <Icon className="size-6 text-secondary" aria-hidden="true" />
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}
