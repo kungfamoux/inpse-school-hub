@@ -88,9 +88,6 @@ export function Footer() {
               ))}
             </ContactRow>
             <ContactRow icon={Mail}>
-              <a href={`mailto:${SCHOOL.principalEmail}`} className={linkClass}>
-                Principal's Email
-              </a>
               {SCHOOL.emails.map((email) => (
                 <a key={email} href={`mailto:${email}`} className={linkClass}>
                   {email}
@@ -111,7 +108,7 @@ export function Footer() {
       <div className="shell">
         <div className="grid gap-1 border-t-2 border-primary-soft py-6 text-sm text-primary-muted">
           <p>
-            © {new Date().getFullYear()} {SCHOOL.name}. All rights reserved.
+            © 2027 {SCHOOL.name}. All rights reserved.
           </p>
           <p>Website created by saint-tech concept in collaboration with EDUCORE.NIG.</p>
         </div>
